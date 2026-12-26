@@ -6,6 +6,8 @@ Practise guitar with looping playback, chord names, editable tablature and optio
 
 **Build from chords** takes up to eight bars. Try **Change key** for easier fingerings. **Export → Copy playable link** shares the pedal arrangement as notes and timing. Anyone with the link can hear it. Original media, filenames and microphone takes stay out of that link.
 
+The guitar on the first screen is live. Drag it to turn it over. Its knobs set volume, tone and speed, its switch chooses the sound and its arm bends the loop. The neck shows the notes, the tuners help you tune, and its lead plugs into a loop pedal, a phone for adding songs or a mic for checking your playing.
+
 ## How a song becomes a loop
 
 The browser analyses local files with Basic Pitch. It can also open a direct media URL if the host allows browser access. Saved examples work without a server. **My riffs** lives in the current browser profile. Moving between sites or devices creates a separate library.
