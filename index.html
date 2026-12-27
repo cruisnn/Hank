@@ -446,13 +446,15 @@ button.pin:hover,button.pin:active{background:none;transform:none}
 .pin:hover b,.pin:focus-visible b,.pin.on b{color:#b22c1a}
 .pin:focus-visible>span{outline:3px solid #ff7a6b;outline-offset:2px}
 .pin[role=slider]{cursor:ns-resize}
-#ear{position:absolute;left:50%;transform:translateX(-50%);pointer-events:auto;display:flex;align-items:center;gap:14px;min-height:52px;padding:0 9px 0 18px;border-radius:28px;background:#17100cdb;box-shadow:inset 0 0 0 1px #ffffff2b,0 8px 30px #0008;backdrop-filter:blur(14px);white-space:nowrap;font-size:14px}
+#ear,#lean{position:absolute;left:50%;transform:translateX(-50%);pointer-events:auto;display:flex;align-items:center;gap:14px;min-height:52px;padding:0 9px 0 18px;border-radius:28px;background:#17100cdb;box-shadow:inset 0 0 0 1px #ffffff2b,0 8px 30px #0008;backdrop-filter:blur(14px);white-space:nowrap;font-size:14px}
 #ear b{font-size:24px;font-weight:800;min-width:34px;text-align:center}
 #ear i{position:relative;width:min(190px,34vw);height:20px;background:repeating-linear-gradient(90deg,#ffffff66 0 1px,transparent 1px 10%);border-right:1px solid #ffffff66}
 #ear i:before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#7ad1b8}
 #ear i:after{content:"";position:absolute;left:calc(50% + var(--off,0)*50%);top:-2px;bottom:-2px;width:4px;margin-left:-2px;border-radius:3px;background:var(--orange);transition:left .09s}
 #ear.true i:after{background:#7ad1b8}
 #ear button{background:var(--orange);color:#1b1310;border-radius:20px;min-height:36px}
+#lean{padding:0 20px 0 8px;gap:10px;touch-action:none}#lean button{min-height:36px;border-radius:20px;color:#fffaf0;font-size:13.5px}
+#lean input{width:min(210px,42vw);height:36px;margin:0;accent-color:var(--orange);touch-action:none}
 /* Panels slide in beside the guitar. */
 @media screen and (min-width:900px){
   #modal{margin:14px 14px 14px auto;width:480px;height:auto;max-height:calc(100dvh - 28px)}
@@ -466,9 +468,10 @@ button.pin:hover,button.pin:active{background:none;transform:none}
   .desk{padding:44px 0 12px}.mark{width:71px;height:31px}
   #views{margin-bottom:12px}#views button{min-height:33px;padding:0 8px;font-size:12.5px}#views #flip span{display:none}#views #flip{padding:0 8px}
   #test{width:auto;min-height:36px;padding:0 9px;font-size:0;gap:0}#test:after{content:"Check";font-size:12.5px;margin-left:5px}
-  .pin>span{min-height:31px;padding:0 11px;font-size:12.5px}
+  .pin>span{min-height:31px;padding:0 11px;font-size:12.5px}[data-view=tuner] .pin>span{min-height:26px;padding:0 9px}
   .player.reading .meta{display:none}
   #views #toTab svg{display:none}
+  #lean{min-height:46px}
   #ear{left:12px;right:12px;transform:none;gap:10px;padding-left:12px;font-size:12.5px}#ear i{flex:1;width:auto;min-width:0}#ear b{min-width:28px}#ear button{padding:0 12px;font-size:12.5px}
 }
 @media(max-width:374px){#views button{padding:0 7px;font-size:12px}#test:after,#views #toTab{display:none}
@@ -4298,29 +4301,36 @@ const Stage=(()=>{
   let spin=0,yaw=0,rush=[0,0],goal=0,script=null,hand=0,grab=null,arm=0,armWant=0;
   let plug,other,lead,plugged="pedal",flight=null,slack=0,stomped=0;
   let pins=[],tick=0,line=[],ear=null,glass=null,glare=null,note=null,tall=false,gear=null;
+  // The neck view rolls the guitar along its own length, in degrees. At 0 the fretboard faces you square on, as in a chord book.
+  // Rolled, it tips away from you with the low E nearest, as it does when you look down at the guitar in your lap. Remembered.
+  const LAP=[0,45,65],STANCE=66;
+  let lean=(()=>{try{const x=JSON.parse(localStorage.getItem("Riffroom.neck"));return typeof x==="number"?clamp(x,0,75):LAP[1];}catch{return LAP[1];}})(),roll=0;
+  function tip(x){
+    lean=clamp(Math.round(x*10)/10,0,75);try{localStorage.setItem("Riffroom.neck",JSON.stringify(lean));}catch{}
+    if($("lean"))$("lean").querySelector("input").value=lean;wake();
+  }
   const reading=()=>!strip||page>.5,back=()=>Math.cos(goal)<0;
   const face=()=>Math.cos(spin)>.98&&Math.abs(yaw)<.05;
 
   /* ---- where the camera stands. az and el turn it round `to`; `box` is what must fit, in mm. */
   function reach(){
     const f=line.flatMap(e=>e.frets.filter(x=>typeof x==="number")),low=Math.min(...f,5),high=Math.max(...f,5);
-    const right=low<2?672:Guitar.fretX(low-2),left=Math.min(Guitar.fretX(Math.min(high+1,21)),right-330);
+    const right=low<2?662:Guitar.fretX(low-2),left=Math.min(Guitar.fretX(Math.min(high+1,21)),right-330);
     return[(left+right)/2,right-left];
   }
+
   function stand(name,a){
-    const [mid,long]=reach();
-    const p={
+    const [mid,long]=reach(),p={
       whole:tall?{to:[318,48,0],az:-161,el:59.6,roll:-9,box:[720,1150],lens:46,stop:16,focus:[150,-20,5]}
         :{to:[290,-32,-22],az:-126.4,el:39.5,box:[1049,630],lens:56,stop:6,focus:[60,-45,5]},
       controls:{to:[20,-84,0],az:-114,el:42.3,box:[234,172],lens:62,stop:15,focus:[25,-70,9],mood:"close"},
-      neck:tall?{to:[mid,0,8],az:-180,el:66,box:[130,long+50],lens:60,stop:18}
-        :{to:[mid,0,8],az:-270,el:66,box:[long+30,80],lens:60,stop:18,rig:-180},
-      tuner:{to:[735,-8,0],az:-50,el:36,box:[215,130],lens:53,stop:9,focus:[735,-15,4],mood:"head"},
+      neck:{to:[mid,-27*Math.sin(roll),27*Math.cos(roll)-19+lift(roll)],az:-270,el:STANCE,box:[long+10,80],lens:46,stop:18,rig:-180,paint:0},
+      tuner:{to:tall?[738,0,6]:[735,-8,0],az:-50,el:36,box:[tall?152:215,130],lens:53,stop:9,focus:[735,-15,4],mood:"head"},
       gear:tall?{to:[425,-190,-16],az:-150,el:57,roll:-9,box:[330,470],lens:43,stop:15,focus:[424,-196,0]}
         :{to:[425,-318,-16],az:-93.6,el:55.7,box:[540,300],lens:43,stop:15,focus:[430,-330,0]}
     }[name];
     const span=a>1?Math.max(p.box[0],p.box[1]*a):Math.max(p.box[1],p.box[0]/a);
-    return{to:p.to,focus:p.focus||p.to,az:p.az*deg,el:p.el*deg,roll:(p.roll||0)*deg,rig:(p.rig||0)*deg,lens:Math.log(p.lens),far:Math.log(span*p.lens/36),stop:p.stop,mood:Guitar.MOODS[p.mood||"wide"],paint:name==="neck"&&!tall?0:1,shine:name==="tuner"?.06:1};
+    return{to:p.to,focus:p.focus||p.to,az:p.az*deg,el:p.el*deg,roll:(p.roll||0)*deg,rig:(p.rig||0)*deg,lens:Math.log(p.lens),far:Math.log(span*p.lens/36),stop:p.stop,mood:Guitar.MOODS[p.mood||"wide"],paint:p.paint??1,shine:name==="tuner"?.06:1};
   }
   function between(a,b,t){
     if(t<=0)return a;if(t>=1)return b;
@@ -4343,13 +4353,14 @@ const Stage=(()=>{
     const box=player.getBoundingClientRect(),side=W>=900&&($("modal").open||!$("hello").hidden)?494:0;
     const views=$("views").getBoundingClientRect(),head=desk.querySelector(".head").getBoundingClientRect();
     const column=views.height>views.width; // on a phone turned sideways the views stand down the left edge
-    return[mix($("library").getBoundingClientRect().height+(column?12:34),H-strip+6,ease(page)),side,box.bottom-(views.height&&!column?views.top:head.top)+(view==="tuner"&&page<.3?66:4),column?views.right-box.left:0];
+    return[mix($("library").getBoundingClientRect().height+(column?12:34),H-strip+6,ease(page)),side,box.bottom-(views.height&&!column?views.top:head.top)+((view==="tuner"||view==="neck")&&page<.3?66:4),column?views.right-box.left:0];
   }
 
   /* ---- turning it over in your hands */
+  const lift=a=>Math.abs(Math.sin(a))*170+(1-Math.cos(a))*30; // clear of the boards
   function lie(){
-    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(spin,0,yaw,"ZYX")),p=V(...PIVOT),o=p.clone().sub(p.applyQuaternion(q));
-    o.z+=Math.abs(Math.sin(spin))*170+(1-Math.cos(spin))*30+Math.max(hand*45,Math.min(Math.abs(yaw)/.35,1)*95*Math.abs(Math.cos(spin)));
+    const a=spin+roll,q=new THREE.Quaternion().setFromEuler(new THREE.Euler(a,0,yaw,"ZYX")),p=V(...PIVOT),o=p.clone().sub(p.applyQuaternion(q));
+    o.z+=lift(a)+Math.max(hand*45,Math.min(Math.abs(yaw)/.35,1)*95*Math.abs(Math.cos(a)));
     g.turn(q,o.toArray());g.root.updateMatrixWorld(true);
   }
   function turnStep(dt){
@@ -4363,6 +4374,11 @@ const Stage=(()=>{
     }
     hand+=((grab?.turning?1:0)-hand)*Math.min(dt*9,1);if(hand<.004)hand=0;
     return Math.abs(spin-was[0])+Math.abs(yaw-was[1])+Math.abs(hand-was[2])>1e-5;
+  }
+  function rollStep(dt){
+    const to=view==="neck"||page>.3?(lean-90+STANCE)*deg:0;if(roll===to)return false;
+    roll+=(to-roll)*Math.min(dt*6,1);if(calm.matches||Math.abs(to-roll)<.0015)roll=to;
+    moves=Math.max(moves,1);return true;
   }
   // Tab, tuner and controls need its front showing.
   function front(){
@@ -4515,7 +4531,7 @@ const Stage=(()=>{
     if(view==="controls")return[
       {id:"volume",text:"Volume",at:KNOBS[0]},{id:"tone",text:"Tone",at:KNOBS[1],left:true},{id:"speed",text:"Speed",at:KNOBS[2],below:true},{id:"sound",text:"Sound",at:SWITCH,below:true},
       {id:"arm",text:"Hold to bend",at:GRIP,hold:true}];
-    if(view==="tuner")return Music.labels.map((s,i)=>({id:"string"+i,text:s==="e"?"high E":i?s:"low E",at:[685.6+24.2*i,20.1-7.42*i,12],act:()=>peg(i),below:i%2===1}));
+    if(view==="tuner")return Music.labels.map((s,i)=>({id:"string"+i,text:s==="e"?"High E":i?s:"Low E",at:[685.6+24.2*i,20.1-7.42*i,12],act:()=>peg(i)}));
     if(view==="gear"){
       const at=(name,z)=>[...gear[name].slice(0,2),z];
       return[
@@ -4549,6 +4565,12 @@ const Stage=(()=>{
       const el=document.createElement("div");el.id="ear";
       el.innerHTML='<b>–</b><i></i><span>Tune by ear, or</span><button>Use the mic</button>';el.querySelector("button").onclick=()=>listen().catch(fail);box.append(el);
     }
+    if(view==="neck"){
+      const el=document.createElement("div");el.id="lean";
+      el.innerHTML='<button aria-label="Roll the neck to the next angle">'+icon("flip")+'<span>Rotate</span></button><input type="range" min="0" max="75" step="1" aria-label="How far the neck is rolled">';
+      el.querySelector("button").onclick=()=>tip(LAP.find(x=>x>lean+2)??0);
+      el.querySelector("input").value=lean;el.querySelector("input").oninput=e=>tip(+e.target.value);box.append(el);
+    }
     sync();moves=Math.max(moves,1);
   }
   function setPins(){
@@ -4559,7 +4581,8 @@ const Stage=(()=>{
       p.el.style.setProperty("--lean",lean.toFixed(1)+"px");
       p.el.hidden=x<-20||x>W+20||y<40;
     }
-    if($("ear")){$("ear").style.top=H-room[2]+2+"px";if(W>600)$("ear").style.left=(W+room[3]-room[1])/2+"px";}
+    const pill=$("ear")||$("lean");
+    if(pill){pill.style.top=H-room[2]+2+"px";if(W>600)pill.style.left=(W+room[3]-room[1])/2+"px";}
   }
   function sync(){
     line=track?currentChart().events.filter(e=>e.tick>=16*first&&e.tick<16*last):[];
@@ -4691,7 +4714,8 @@ const Stage=(()=>{
         spin+=roll;yaw=clamp(yaw+swing,-2.6,2.6);
         rush=[mix(rush[0],roll/dt,.35),mix(rush[1],swing/dt,.35)];
       }else{
-        orbit[0]=clamp(orbit[0]-dx/W*1.6,-.55,.55);orbit[1]=clamp(orbit[1]+dy/H*1.2,-.45,.45);moves=2;$("pins").classList.add("away");grab.orbit=true;
+        orbit[0]=clamp(orbit[0]-dx/W*1.6,-.55,.55);moves=2;grab.orbit=true;
+        if(view==="neck")tip(lean-dy/H*150);else{orbit[1]=clamp(orbit[1]+dy/H*1.2,-.45,.45);$("pins").classList.add("away");}
       }
       grab.x=e.clientX;grab.y=e.clientY;grab.at=now;canvas.style.cursor="grabbing";wake();
     };
@@ -4716,7 +4740,7 @@ const Stage=(()=>{
       const by={ArrowLeft:[0,-.35],ArrowRight:[0,.35],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];
       if(!by||!g)return;
       e.preventDefault();
-      if(view!=="whole"){orbit[0]=clamp(orbit[0]-by[1]*.4,-.55,.55);orbit[1]=clamp(orbit[1]-by[0]*.12,-.45,.45);moves=2;wake();return;}
+      if(view!=="whole"){orbit[0]=clamp(orbit[0]-by[1]*.4,-.55,.55);if(view==="neck")tip(lean-by[0]*8);else orbit[1]=clamp(orbit[1]-by[0]*.12,-.45,.45);moves=2;wake();return;}
       if(by[0]){goal+=by[0]*Math.PI;script={a:spin,b:goal,t:0,time:.9};layPins();}else{yaw+=by[1];rush[1]=by[1]*6;}
       wake();
     };
@@ -4742,9 +4766,11 @@ const Stage=(()=>{
       const n=v+(free[i]-v)*Math.min(dt*11,1);if(Math.abs(n-free[i])<.4)return free[i];still=false;return n;
     });
     camera.met=true;
+
     if(from){went=Math.min(went+dt/1.05,1);if(went===1)from=null;}
     if(still&&!from&&!moves&&shown)return false;
     if(moves)moves--;
+
     const a=(W-room[1]-room[3])/Math.max(H-room[0]-room[2],40);let to=stand(view,a);
     if(from)to=between(from,to,ease(went));
     shown=to;
@@ -4767,14 +4793,14 @@ const Stage=(()=>{
     if(!g||document.hidden)return;
     const gap=(now-then)/1000,dt=clamp(gap,.001,.05);then=now;
     const box=player.getBoundingClientRect();if(box.bottom<=0)return;
-    const cam=camera(dt),turned=turnStep(dt);
+    const rolled=rollStep(dt),cam=camera(dt),turned=turnStep(dt)||rolled;
     if(turned){lie();slack=Math.max(slack,24);}
     const parts=partsStep(dt),wired=leadStep(dt);
     if(arm||bend.on){bend(gap<.2?gap:0);bend.on=!!arm;}
     if(parts||wired)g.moved();
     const busy=g.step(dt,now/1000),moving=cam||turned||parts||wired||moves>0;
     const cut=clamp(-box.top/H,0,.95);if(Math.abs(cut-(frame.cut||0))>1e-4){frame.cut=cut;g.crop(cut);g.moved();}
-    $("pins").classList.toggle("away",!!from||turned||page>.06||!!grab?.orbit||!!script);
+    $("pins").classList.toggle("away",!!from||view!=="neck"&&(turned||!!grab?.orbit)||page>.06||!!script);
     if(moving||frame.was)setPins();
     if(moving||frame.was||g.dirty)g.render(moving);
     if(moving&&frame.was&&gap<.25){
@@ -4885,7 +4911,7 @@ const Stage=(()=>{
     watch.observe($("modal"),{attributes:true,attributeFilter:["open"]});watch.observe($("hello"),{attributes:true,attributeFilter:["hidden"]});
     setTimeout(load,50);
   }
-  return{wire,song,sync,notes,wake,go,flip,connect,pitch,reading,covers:()=>strip&&page>.5?strip:0,get live(){return g;},get view(){return view;},get state(){return{spin,yaw,page,plugged,arm,scale,pins:pins.length};}};
+  return{wire,song,sync,notes,wake,go,flip,connect,pitch,reading,covers:()=>strip&&page>.5?strip:0,get live(){return g;},get view(){return view;},get state(){return{spin,yaw,roll,page,plugged,arm,scale,pins:pins.length};}};
 })();
 
 </script>
