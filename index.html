@@ -191,12 +191,16 @@ label.control{position:relative;padding:0;overflow:hidden}
 .col:hover{background:var(--hover)}
 .col:nth-child(4n+6):before{position:absolute;content:"";border-left:1px dashed var(--beat);top:38px;bottom:30px;left:0}
 .col em{color:var(--rust);font:800 17px DM,sans-serif;letter-spacing:-.5px;z-index:2;white-space:nowrap}
-.col .wire{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--string),var(--string)) 0 50% / 100% 1px no-repeat}
+.col .wire{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--string),var(--string)) 0 50% / 100% 1px no-repeat}
 .col:nth-child(2) em{justify-self:start;padding-left:3px}
 .col:last-child em{justify-self:end;padding-right:2px}
 .wire b{font:600 15px/1.32 var(--mono);min-width:15px;padding:0 1px;display:inline-block;color:var(--ink);background:var(--surface);border-radius:4px;position:relative}
 .wire b.mute{color:var(--muted);font-size:14px}
-.wire sup{position:absolute;left:100%;top:0;font:600 10px var(--mono);z-index:3}
+/* What joins a note to the next on its string: a slanted line for a slide, a curve for a hammer-on or pull-off. It spans --n columns. */
+.join{position:absolute;left:calc(50% + 10px);width:calc(var(--n)*100% - 20px);top:50%;height:13px;margin-top:-6.5px;z-index:3;pointer-events:none;color:var(--hot)}
+.join svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.join.over{left:calc(50% + 2px);width:calc(var(--n)*100% - 4px);height:7px;margin-top:-16px}
+.join small{position:absolute;left:50%;top:7px;transform:translateX(-50%);padding:0!important;font:700 9px/1 var(--mono)!important;color:inherit!important}
 .col small{font-size:11px;color:var(--muted);align-self:end;padding-bottom:1px}
 .col:nth-child(4n+2) small{color:var(--ink);font-size:13px}
 .col.here{background:var(--highlight);border-radius:6px}
@@ -384,7 +388,7 @@ nav{height:69px;gap:8px}#guide span,#setlist span,.long,.sep{display:none}
 #sheet{padding:10px 9px 16px 5px;row-gap:16px}
 .measure,.measure:nth-child(even){grid-template-columns:19px repeat(16,minmax(0,1fr))}
 .wire b{font-size:clamp(11px,3.15vw,15px);min-width:11px;padding:0}.wire b.mute{font-size:12px}
-.wire sup{font-size:9px;top:-6px;left:84%}.col em{font-size:14px}.strings{font-size:11px}
+.join{left:calc(50% + 8px);width:calc(var(--n)*100% - 16px)}.join small{top:-8px}.col em{font-size:14px}.strings{font-size:11px}
 .col small{font-size:10px}.col:nth-child(4n+2) small{font-size:11px}
 .legend{padding:12px 14px;gap:5px;font-size:12px}.keys b:first-child{margin-left:0}
 #tip{gap:9px;padding:17px 5px}#tip p{font-size:13px}.tile{width:33px;height:33px}.tile svg{width:19px}
@@ -454,6 +458,8 @@ button.pin:hover,button.pin:active{background:none;transform:none}
 #ear.true i:after{background:#7ad1b8}
 #ear button{background:var(--orange);color:#1b1310;border-radius:20px;min-height:36px}
 #lean{padding:0 20px 0 8px;gap:10px;touch-action:none}#lean button{min-height:36px;border-radius:20px;color:#fffaf0;font-size:13.5px}
+#move{position:absolute;left:0;top:0;padding:8px 15px;border-radius:19px;font-size:15px;font-weight:700;letter-spacing:-.1px;white-space:nowrap;color:#8debcd;background:#17100cd9;box-shadow:inset 0 0 0 1.5px #7ad1b8a6,0 5px 18px #0007;backdrop-filter:blur(12px)}
+#move.now{color:#1b1310;background:#ff7a3d;box-shadow:0 5px 22px #ff5a1f66}
 #lean input{width:min(210px,42vw);height:36px;margin:0;accent-color:var(--orange);touch-action:none}
 /* Panels slide in beside the guitar. */
 @media screen and (min-width:900px){
@@ -598,7 +604,7 @@ html,body{background:white}.wrap{width:100%}header,.transport,.browse,#seek,.tim
   <div id="sheet"></div>
   <div class="row legend">
     <span>Standard tuning <strong>E A D G B e</strong></span>
-    <span class="keys"><b>x</b> Muted strum <b>/</b> Slide <b>p</b> Pull-off</span>
+    <span class="keys"><b>x</b> Muted strum <b>/</b> Slide <b>H</b> Hammer-on <b>P</b> Pull-off</span>
     <span class="push" id="arrangement">Practice arrangement</span>
   </div>
 </section>
@@ -1624,8 +1630,59 @@ async function load(canvas,dress){
     m.scale.setScalar(size);m.visible=false;overRoot.add(m);return{m,want:0,now:0};
   });
   const now=lamp([1,.36,.12],25,0),next=lamp([.36,.92,.74],21,1);
-  const place=(l,i,fret)=>{const x=between(fret),y=stringY(i,x);l.m.position.set(x,y,(fret?boardZ(y):12.4)+.35);l.m.rotation.x=fret?Math.asin(y/184.15)*-1:0;};
+  const place=(l,i,fret)=>{l.m.position.set(...spotOn(i,fret));l.m.rotation.x=fret?-Math.asin(l.m.position.y/184.15):0;};
   const hold=(set,frets)=>set.forEach((l,i)=>{const f=frets?.[i],on=typeof f==='number';l.want=on?1:0;if(on)place(l,i,f);});
+
+
+  /* ---- a slide, hammer-on or pull-off: the way to go in green, then a streak of orange that joins the two notes. A slide lies along its
+     string. The other two leap over it in an arc that always rises up the screen. Measured in mm from the first note towards the second. */
+  const paths=Array.from({length:8},()=>{
+    const m=new T.Mesh(glowGeo,new T.ShaderMaterial({glslVersion:T.GLSL3,uniforms:{uFrom:val(v3([0,0,0])),uTo:val(v3([1,0,0])),uSide:val(v3([0,1,0])),uHop:val(0),uGo:val(0),uAhead:val(0),uGlow:val(0),uLand:val(1),uTime:val(0)},
+      transparent:true,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcColorFactor,depthWrite:false,
+      vertexShader:`uniform vec3 uFrom,uTo,uSide;uniform float uHop;out vec2 at;out float vLong;
+        void main(){
+          vec3 a=(modelViewMatrix*vec4(uFrom,1.)).xyz,d=(modelViewMatrix*vec4(uTo,1.)).xyz-a,t=normalize(d),up=normalize(mat3(modelViewMatrix)*uSide);
+          if(uHop>0.){up=normalize(vec3(-t.y,t.x,0.));if(up.y<0.)up=-up;}
+          vLong=length(uTo-uFrom);at=vec2(mix(-17.,vLong+17.,position.x+.5),mix(-17.,uHop+17.,position.y+.5));
+          gl_Position=projectionMatrix*vec4(a+(t*at.x+up*at.y)*length(d)/vLong,1.);gl_Position.z-=(uHop>0.?.004:.0006)*gl_Position.w;
+        }`,
+      fragmentShader:`in vec2 at;in float vLong;out vec4 o;uniform float uHop,uGo,uAhead,uGlow,uLand,uTime;
+        const vec3 COMING=vec3(.36,.92,.74),HOT=vec3(1.,.36,.12);
+        void main(){
+          float L=vLong,H=uHop,w=max(length(dFdx(at)),length(dFdy(at)))*.7,s=clamp(at.x/L,0.,1.),bow=4.*H*(1.-2.*s)/L;
+          float off=length(vec2(at.x-s*L,(at.y-4.*H*s*(1.-s))/sqrt(1.+bow*bow))),size=min(8.,L*.3);
+          vec2 T=normalize(vec2(L,-4.*H)),q=at-vec2(L,0.)+T*5.2;q=vec2(dot(q,T),dot(q,vec2(-T.y,T.x)));
+          float tip=smoothstep(w,-w,max(-q.x-size,(abs(q.y)+q.x*.62)*.85)),way;
+          if(H>0.)way=smoothstep(.8+w,.8-w,off)*step(4.5,length(at))*step(q.x,-size*.8);
+          else{
+            float c=mod(at.x+abs(at.y)*.95-uTime*26.,10.5);
+            way=smoothstep(4.+w,4.-w,abs(at.y))*smoothstep(5.,6.,at.x)*step(q.x+abs(q.y)*.95,-size-1.5)*max(smoothstep(1.5+w,1.5-w,abs(c-5.25)),.2);
+          }
+          float target=length(at-vec2(L,0.)),ring=smoothstep(.7+w,.7-w,abs(target-3.7));
+          vec3 c=COMING*max(max(tip,way),ring)*uAhead*(H>0.?1.:smoothstep(0.,4.,at.x-uGo*L));
+          if(uGlow>0.){
+            float t=clamp(s/max(uGo,.001),0.,1.),on=step(s,uGo),wide=H>0.?mix(.5,1.7,t):mix(1.,4.,t*sqrt(t));
+            float streak=on*(smoothstep(wide+w,wide-w,off)*mix(.3,.95,t)+exp(-off*off/(wide*wide*3.5+3.))*.4*t);
+            float head=H>0.?length(at-vec2(uGo*L,4.*H*uGo*(1.-uGo))):99.,ball=smoothstep(4.2+w,4.2-w,head)+pow(max(1.-head/13.,0.),2.4)*.6;
+            float held=smoothstep(3.4+w,3.4-w,length(at))*.4*step(1.,uGo);
+            c+=(HOT*max(streak,held)+ball*(HOT+.3)*step(uGo,.999)*step(.001,uGo))*uGlow;
+          }
+          if(uLand<1.)c+=(HOT+.12)*smoothstep(1.3+w,0.,abs(target-4.5-11.*uLand))*(1.-uLand)*(1.-uLand);
+          o=vec4(min(c,vec3(1.)),1.);
+        }`}));
+    m.frustumCulled=false;m.visible=false;overRoot.add(m);return m;
+  });
+  const spotOn=(i,fret)=>{const x=between(fret),y=stringY(i,x);return[x,y,(fret?boardZ(y):12.4)+.35];};
+  /* Each: string, from and to (frets), hop (arc height in mm, 0 along the string), go (0 to 1), ahead and glow (how bright the green and the orange are), land (0 to 1 after it arrives). */
+  function trace(list,time){
+    paths.forEach((m,k)=>{
+      const p=list[k],u=m.material.uniforms;m.visible=!!p;if(!p)return;
+      u.uFrom.value.set(...spotOn(p.string,p.from));u.uTo.value.set(...spotOn(p.string,p.to));
+      const slope=-Math.asin(u.uFrom.value.y/184.15);u.uSide.value.set(0,Math.cos(slope),Math.sin(slope));
+      u.uHop.value=p.hop;u.uGo.value=p.go;u.uAhead.value=p.ahead;u.uGlow.value=p.glow;u.uLand.value=p.land;u.uTime.value=time;
+    });
+    api.dirty=true;
+  }
 
   const meshes=()=>{const a=[];scene.traverseVisible(o=>{if(o.isMesh)a.push(o);});return a;};
   /* Draw the scene with other materials or without some parts, then put it back. */
@@ -1735,7 +1792,9 @@ async function load(canvas,dress){
     pluck(i,fret=0,strength=1){const s=strings[i];api.press(i,fret);s.amp=Math.min(.55*strength*(1+.1*(5-i)),.8);},
     /* Where the string is held down, without playing it. A slide moves this. The fret may be a fraction. */
     press(i,fret=0){const s=strings[i],x=fretX(fret);s.fret=fret;s.u.uStop.value=fret?x:s.b[0];s.want=fret?Math.max(stringZ(i,x)-boardZ(stringY(i,x))-1.35,0):0;api.dirty=true;},
-    now:f=>{hold(now,f);api.dirty=true;},next:f=>{hold(next,f);api.dirty=true;},
+    now:f=>{hold(now,f);api.dirty=true;},next:f=>{hold(next,f);api.dirty=true;},trace,
+    /* Takes the note's light and the finger along the string. */
+    slide(i,fret){place(now[i],i,fret);api.press(i,fret);},
     /* Moves what moves by itself. Says whether another frame is needed. */
     step(dt,time){
       let busy=false;
@@ -1746,7 +1805,8 @@ async function load(canvas,dress){
         s.u.uAmp.value=s.amp;s.u.uPress.value=s.press;
       }
       for(const [set,rate] of [[now,16],[next,9]])for(const l of set){
-        l.now+=(l.want-l.now)*Math.min(dt*(l.want?40:rate),1);l.m.material.uniforms.uA.value=l.now;l.m.visible=l.now>.01;if(Math.abs(l.want-l.now)>.01)busy=true;
+        l.now+=(l.want-l.now)*Math.min(dt*(l.want?40:rate),1);if(Math.abs(l.want-l.now)<.01)l.now=l.want;
+        const u=l.m.material.uniforms.uA;if(u.value!==l.now){u.value=l.now;l.m.visible=l.now>0;busy=true;}
       }
       if(busy)api.dirty=true;return busy;
     },
@@ -1827,6 +1887,16 @@ globalThis.Music = (() => {
     if (frets.length!==6) throw Error("Expected six strings at step "+tick);
     return {tick,frets,chord,hold,how};
   }
+  // A slide, hammer-on or pull-off joins a note to the next one on its string. Its mark sits on the first of the two.
+  function moves(events) {
+    return events.flatMap((e,i)=>!e.how?[]:e.frets.flatMap((from,string)=>{
+      const next=Number.isInteger(from)&&events.slice(i+1).find(a=>a.frets[string]!=null||a.frets.includes("x")),to=next?next.frets[string]:null;
+      if(!Number.isInteger(to)||to===from)return [];
+      return [{tick:e.tick,end:next.tick,span:Math.min(e.hold,next.tick-e.tick),string,from,to,kind:e.how==="/"?"slide":to>from?"hammer":"pull"}];
+    }));
+  }
+  // How far a slide has got, 0 to 1, once `u` of its first note (its `span`) has passed. The sound and the light on the neck both follow it.
+  const glide=u=>{const t=Math.min(1,Math.max(0,(u-.3)/.65));return t*t*(3-2*t);};
   const dead="- - x x x -";
   const lemmo={
     id:"lemmo",title:"Telecaster groove",artist:"Michael Lemmo",
@@ -1884,7 +1954,7 @@ globalThis.Music = (() => {
   function txt(track,start=0,end=track.marks.length-1) {
     const out=[track.title+"  |  "+track.artist,"Standard tuning E A D G B e  |  4/4  |  "+Math.round(240*(end-start)/(track.marks[end]-track.marks[start]))+" BPM",
       "Loop "+(track.start+track.marks[start]).toFixed(3)+" to "+(track.start+track.marks[end]).toFixed(3)+" seconds. Close on the next beat 1.",
-      "x = muted strum   / = slide up   p = pull-off   & = offbeat", "Each column is one sixteenth. Read the thinnest string on top.",""];
+      "x = muted strum   / = slide   h = hammer-on   p = pull-off   & = offbeat", "Each column is one sixteenth. Read the thinnest string on top.",""];
     for(let b=start;b<end;b++) {
       const rows=Array.from({length:16},(_,j)=>track.events.find(e=>e.tick===16*b+j));
       const row=(f,fill=" ")=>rows.map((e,i)=>String(f(e,i)).padEnd(5,fill)).join("").trimEnd();
@@ -1933,7 +2003,7 @@ globalThis.Music = (() => {
     note:"Last phrase before the talking, written as numbered tab on the same sixteenth grid. From 5:37.",
     events:[event(0,"- - - - - 7","C#m",0.9),event(2,"- - - - - 9","",0.9),event(4,"- - - - - 4","",0.8),event(6,"- - - - - 4","",0.8),event(8,"- - - - - 4","",0.8),event(9,"- - - - - 4","",0.7),event(11,"- - - - - 2","",0.8),event(13,"- - - - - 0","",0.9),event(15,"- - - - 4 -","",0.8),event(16,"- - - - 2 -","C#m",0.9),event(18,"- - - - 4 -","",0.8),event(20,"- - - - 4 -","",0.8),event(22,"- 0 2 2 2 0","A",1.1),event(24,"- - - - - 0","",0.8),event(26,"- - - - 0 -","",0.8),event(29,"- - - - 0 -","",0.7),event(30,"- - - - 0 -","",0.7),event(31,"- - - - 0 -","",0.7),event(32,"- - - - - 0","A",0.8),event(33,"- - - - 0 -","",0.7),event(34,"- - - - 2 -","",0.8),event(40,"- - - - 2 -","",0.8),event(42,"- - - - 0 -","",0.7),event(44,"- - 4 - - -","",0.8),event(46,"- - 2 - - -","",0.8),event(48,"- - - 1 - -","C#m",0.9),event(51,"- - - - 0 -","",0.7),event(53,"- - - - 2 -","",0.8),event(55,"- - - - - 0","",0.8),event(56,"- - - - 0 -","",0.7),event(58,"- - - - - 0","",0.8),event(59,"- - - - - 2","",0.8),event(61,"- - - - 4 -","",0.8)]
   };
-  return {builtins:[lemmo,govan,jamopen,jamlead,jammid,jamclose],strings,labels,names,name,notes,seconds,tickAt,txt};
+  return {builtins:[lemmo,govan,jamopen,jamlead,jammid,jamclose],strings,labels,names,name,notes,seconds,tickAt,moves,glide,txt};
 })();
 
 </script>
@@ -2355,7 +2425,7 @@ globalThis.Pedal=(()=>{
       if(high!=null&&(high!==lastTop||e.tick-(lead.at(-1)?.tick??-8)>=2)){
         const placed=Transcribe.place([{note:high,weight:1}],center);
         center=placed.center;
-        lead.push(make(e.tick,placed.frets,"",Math.min(5,e.hold)));
+        lead.push({...make(e.tick,placed.frets,"",Math.min(5,e.hold)),how:e.how||""});
         lastTop=high;
       }
     }
@@ -2369,6 +2439,9 @@ globalThis.Pedal=(()=>{
       return {rhythm:events.filter(e=>Music.notes(e).length),bass:lows.length?bass:[],lead:[]};
     }
     if(lead.length<2)lead.length=0;
+    // Keep a slide or pull-off only where both of its notes made it into the part, on one string.
+    const joined=new Set(Music.moves(events).map(m=>m.tick+"/"+m.end)),kept=new Set(Music.moves(lead).filter(m=>joined.has(m.tick+"/"+m.end)).map(m=>m.tick));
+    for(const e of lead)if(!kept.has(e.tick))e.how="";
     for(const part of [rhythm,bass,lead]){
       if(!part.length)continue;
       for(let j=0;j<part.length;j++)part[j].hold=Math.min(part[j].hold,(part[j+1]?.tick??total)-part[j].tick);
@@ -2718,7 +2791,7 @@ globalThis.RiffLink=(()=>{
     const ms=track.marks.slice(first+1,last+1).map((m,i)=>Math.round((m-track.marks[first+i])*1000));
     const rows=order.map(name=>parts[name].filter(e=>e.tick>=first*16&&e.tick<last*16).map(e=>{
       const frets=e.frets.map(f=>f==null?"-":f==="x"?"x":alphabet[f]).join("");
-      return pair(e.tick-first*16)+pair(Math.round(e.hold*20))+frets+(chord.test(e.chord)?e.chord:"");
+      return pair(e.tick-first*16)+pair(Math.round(e.hold*20))+frets+(/^[/hp]$/.test(e.how)?e.how:"")+(chord.test(e.chord)?e.chord:"");
     }));
     const payload=btoa(JSON.stringify([ms,...rows])).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
     if(payload.length>1850)throw Error("Choose fewer bars for a short Messenger link, or export a text tab.");
@@ -2739,12 +2812,14 @@ globalThis.RiffLink=(()=>{
       let prev=-1;
       if(!Array.isArray(data[i+1]))throw Error();
       parts[order[i]]=data[i+1].map(row=>{
-        if(typeof row!=="string"||!/^[0-9a-v]{4}[0-9a-ox-]{6}/.test(row)||!chord.test(row.slice(10)))throw Error();
+        if(typeof row!=="string"||!/^[0-9a-v]{4}[0-9a-ox-]{6}/.test(row))throw Error();
+        const how=/^[/hp]/.test(row.slice(10))?row[10]:"",name=row.slice(10+how.length);
+        if(!chord.test(name))throw Error();
         const tick=parseInt(row.slice(0,2),32),hold=parseInt(row.slice(2,4),32)/20;
         if(tick<=prev||tick>=ms.length*16||hold<=0||hold>16)throw Error();
         prev=tick;
         const frets=[...row.slice(4,10)].map(c=>c==="-"?null:c==="x"?"x":alphabet.indexOf(c));
-        return {tick,hold,frets,chord:row.slice(10),how:""};
+        return {tick,hold,frets,chord:name,how};
       });
     }
     if(!Object.values(parts).some(events=>events.some(e=>Music.notes(e).length)))throw Error();
@@ -2818,8 +2893,7 @@ globalThis.Sound=(()=>{
     const delta=2*Math.PI*hz/rate;
     for(let i=0;i<dur*rate&&i+idx<y.length;i++){
       const t=i/rate;
-      const glide=Math.min(1,Math.max(0,(t/dur-.48)*2));
-      phase+=delta*(1+(ratio-1)*glide);
+      phase+=delta*(toNote?1+(ratio-1)*Music.glide(t/dur):1);
       const env=Math.min(t/.003,1,(dur-t)/.015)*Math.exp(-t*2.95);
       const wave=Math.sin(phase)+.6*Math.sin(2*phase)*Math.exp(-t*3)+
         (.32*Math.sin(phase*3.002)+.23*Math.sin(phase*4)+.16*Math.sin(phase*5.004)+.085*Math.sin(phase*7))*Math.exp(-t*6);
@@ -2828,7 +2902,8 @@ globalThis.Sound=(()=>{
   }
   function synth(sel,rate,shift=0) {
     const y=new Float32Array(Math.round(sel.length*rate));
-    let seed=93;
+    // A note reached by a slide, hammer-on or pull-off isn't picked again, so it comes in softer.
+    let seed=93;const joined=new Set(Music.moves(sel.events).map(m=>m.end+"/"+m.string));
     sel.events.forEach((e,idx)=>{
       if(!e.notes.length&&e.frets.includes("x")){
         for(let j=0;j<rate*.076&&j+Math.round(e.time*rate)<y.length;j++){
@@ -2843,7 +2918,7 @@ globalThis.Sound=(()=>{
           const length=Math.min(later?later.time-e.time:sel.length-e.time,e.duration);
           const next=later?.frets[s];
           const slide=e.how==="/"&&Number.isInteger(next)?Music.strings[s]+next+shift:null;
-          pluck(y,rate,e.time+(roll++)*.004,length,Music.strings[s]+f+shift,slide,.32/Math.sqrt(e.notes.length));
+          pluck(y,rate,e.time+(roll++)*.004,length,Music.strings[s]+f+shift,slide,(joined.has(e.tick+"/"+s)?.6:1)*.32/Math.sqrt(e.notes.length));
         });
       }
     });
@@ -3227,18 +3302,24 @@ function redraw(){
   if(isPedal())$("cue").textContent="Start recording on beat one. Tap the pedal again as beat one returns after bar "+last+".";
   drawTab();cacheWave();paint();Stage.sync();
 }
+// The line or curve between two notes on one string. At the end of a bar it stops at the bar line.
+const joinNames={slide:"slide to",hammer:"hammer on to",pull:"pull off to"};
+function joinMark(m){
+  const n=Math.min(m.end-m.tick,15.9-m.tick%16),over=m.kind!=="slide";
+  return'<i class="join'+(over?" over":"")+'" style="--n:'+n+'"><svg viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="'+(over?"M0 10Q5 -8 10 10":m.to>m.from?"M0 10L10 0":"M0 0L10 10")+'"/></svg>'+(over?"<small>"+(m.kind==="pull"?"P":"H")+"</small>":"")+"</i>";
+}
 function drawTab() {
-  const map=new Map(currentChart().events.map(e=>[e.tick,e]));
+  const events=currentChart().events,map=new Map(events.map(e=>[e.tick,e])),joins=new Map(Music.moves(events).map(m=>[m.tick+"/"+m.string,m]));
   let html="";
   for(let b=first;b<last;b++){
     html+='<div class="measure" aria-label="Bar '+(b+1)+'"><div class="strings"><small>'+pad(b+1)+'</small>'+[...Music.labels].reverse().map(x=>'<span>'+x+'</span>').join("")+'<span></span></div>';
     for(let i=0;i<16;i++){
-      const t=16*b+i,e=map.get(t);
-      const desc=tickName(t)+(e?" "+e.chord+" "+e.frets.map(x=>x??"-").join(" "):"");
+      const t=16*b+i,e=map.get(t),by=joins.size&&Music.labels.map((_,s)=>joins.get(t+"/"+s)).filter(Boolean);
+      const desc=tickName(t)+(e?" "+e.chord+" "+e.frets.map(x=>x??"-").join(" "):"")+(by.length?", "+joinNames[by[0].kind]+" "+by.map(m=>m.to).join(" and "):"");
       html+='<button id="n'+t+'" class="col" title="'+escapeText(desc)+'" aria-label="'+escapeText(desc)+'" data-step="'+t+'"><em>'+escapeText(e?.chord||"")+'</em>';
       for(let s=5;s>=0;s--){
-        const v=e?.frets[s];
-        html+='<span class="wire">'+(v==null?"":'<b class="'+(v==="x"?"mute":"")+'">'+escapeText(v)+(v!=="x"&&e.how?'<sup>'+escapeText(e.how)+'</sup>':"")+'</b>')+'</span>';
+        const v=e?.frets[s],m=joins.get(t+"/"+s);
+        html+='<span class="wire">'+(v==null?"":'<b class="'+(v==="x"?"mute":"")+'">'+escapeText(v)+'</b>')+(m?joinMark(m):"")+'</span>';
       }
       html+='<small>'+[1+(i>>2),"e","&","a"][i%4]+'</small></button>';
     }
@@ -3564,7 +3645,7 @@ function editStep(tick){
   const current=currentChart().events.find(e=>e.tick===tick)||{frets:Array(6).fill(null),chord:"",how:"",hold:1};
   modal(tickName(tick),'<p>Enter frets from the thickest string to the thinnest. Use 0 for an open string, x for a mute or leave it empty.</p><div class="row spaced fingering">'+
     Music.labels.map((s,i)=>'<label>'+s+'<input autocomplete="off" id="f'+i+'" maxlength="2" placeholder="–" value="'+escapeText(current.frets[i]??"")+'"></label>').join("")+
-    '</div><div class="row spaced"><label>Chord<input id="chord" maxlength="8" placeholder="Em" value="'+escapeText(current.chord)+'"></label><label>Technique<select id="how"><option value="">Pick</option><option value="/">Slide up</option><option value="p">Pull-off</option></select></label><label>Beats<input id="hold" type="number" min="0.1" max="4" step=".05" value="'+(current.hold/4).toFixed(2)+'"></label></div>'+
+    '</div><div class="row spaced"><label>Chord<input id="chord" maxlength="8" placeholder="Em" value="'+escapeText(current.chord)+'"></label><label>Technique<select id="how"><option value="">Pick</option><option value="/">Slide</option><option value="h">Hammer-on</option><option value="p">Pull-off</option></select></label><label>Beats<input id="hold" type="number" min="0.1" max="4" step=".05" value="'+(current.hold/4).toFixed(2)+'"></label></div>'+
     '<div class="row spaced"><button id="erase" class="border">Clear step</button><button id="save" class="dark push">Save step</button></div>');
   $("how").value=current.how;
   async function commit(evt) {
@@ -3620,7 +3701,7 @@ function guide(){
     '<p>Try a suggested repeat and tap Preview loop. Listen as it comes back around. Adjust the times and bar count, then create the tab. The beat finder expects 4/4.</p>'+
     '<h3>Play it on one guitar</h3><p>Choose Pedal mix. Record Rhythm first. Close the pedal on the returning beat one. Overdub Bass with the pedal set one octave down. Switch the effect off and play Lead live. Choose a part and tick Mute my part to play its tab over the others.</p>'+
     '<p>These are simplified guitar parts. Vocals can appear as melody and a full mix can obscure chords. Some passages have only one clear part. Compare with Recording, or select Tab audio for the detailed tab. Edit changes the displayed part.</p>'+
-    '<h3>Read the tab</h3><p>High e is on top. Numbers are frets, 0 is an open string and x is a muted strike. A slash slides up and p pulls off. Each beat divides into 1 e &amp; a. Tap a column to seek.</p>'+
+    '<h3>Read the tab</h3><p>High e is on top. Numbers are frets, 0 is an open string and x is a muted strike. A slanted line between two numbers is a slide. A curve is a hammer-on (H) or a pull-off (P): pick the first note only. On the guitar, Neck shows each of these as an arrow before you play it. Each beat divides into 1 e &amp; a. Tap a column to seek.</p>'+
     '<h3>Check a take</h3><p>Wear headphones. Play the displayed part once after four clicks. Hank estimates the pitch and timing of each attack. Use a clean guitar signal before the octave effect when checking Bass.</p>'+
     '<h3>Save or share</h3><p>Library contains the public collection and My riffs on this browser. Export a text tab or WAV to keep a copy. Use Copy playable link in Export to send a short arrangement through Messenger. Only its notes, chords and timing travel in that link.</p>'+
     '<p>Use the sun or moon for light or dark mode. Space plays or pauses. Home returns to the start. L toggles repeat. Escape stops playback.</p>');
@@ -4345,7 +4426,7 @@ const Stage=(()=>{
   let view="whole",from=null,went=0,shown=null,page=0,room=[0,0,0,0],orbit=[0,0];
   let spin=0,yaw=0,rush=[0,0],goal=0,script=null,hand=0,grab=null,arm=0,armWant=0;
   let plug,other,lead,plugged="pedal",flight=null,slack=0,stomped=0;
-  let pins=[],tick=0,line=[],ear=null,glass=null,glare=null,note=null,tall=false,gear=null;
+  let pins=[],tick=0,line=[],joins=[],ear=null,glass=null,glare=null,note=null,tall=false,gear=null;
   // The neck view rolls the guitar along its own length, in degrees. At 0 the fretboard faces you square on, as in a chord book.
   // Rolled, it tips away from you with the low E nearest, as it does when you look down at the guitar in your lap. Remembered.
   const LAP=[0,45,65],STANCE=66;
@@ -4640,7 +4721,8 @@ const Stage=(()=>{
       const el=document.createElement("div");el.id="lean";
       el.innerHTML='<button aria-label="Roll the neck to the next angle">'+icon("flip")+'<span>Rotate</span></button><input type="range" min="0" max="75" step="1" aria-label="How far the neck is rolled">';
       el.querySelector("button").onclick=()=>tip(LAP.find(x=>x>lean+2)??0);
-      el.querySelector("input").value=lean;el.querySelector("input").oninput=e=>tip(+e.target.value);box.append(el);
+      el.querySelector("input").value=lean;el.querySelector("input").oninput=e=>tip(+e.target.value);
+      const move=document.createElement("div");move.id="move";move.setAttribute("aria-hidden","true");move.hidden=true;box.append(el,move);follow.was=null;
     }
     sync();moves=Math.max(moves,1);
   }
@@ -4656,7 +4738,7 @@ const Stage=(()=>{
     if(pill){pill.style.top=H-room[2]+2+"px";if(W>600)pill.style.left=(W+room[3]-room[1])/2+"px";}
   }
   function sync(){
-    line=track?currentChart().events.filter(e=>e.tick>=16*first&&e.tick<16*last):[];
+    line=track?currentChart().events.filter(e=>e.tick>=16*first&&e.tick<16*last):[];joins=Music.moves(line);follow.was=null;
     for(const p of pins){
       if(p.id in read){
         p.el.querySelector("b").textContent=say[p.id]();p.size=null;
@@ -4681,8 +4763,45 @@ const Stage=(()=>{
     g.now(on?e.frets:null);
     const next=[...line.slice(i+1),...line].find(n=>n.frets.some(f=>typeof f==="number"));
     g.next(next&&next!==e?next.frets:null);
-    if(active&&on&&e.tick===t)e.frets.forEach((f,s)=>{if(typeof f==="number")g.pluck(s,f,.8);});
+    nearest=[e?.tick,next?.tick];
+    // The end of a slide rings on from the pick before it. A hammer-on or pull-off sounds, but softer than a pick.
+    if(active&&on&&e.tick===t)e.frets.forEach((f,s)=>{
+      if(typeof f!=="number")return;
+      const by=joins.find(m=>m.end===t&&m.string===s)?.kind;
+      by==="slide"?g.press(s,f):g.pluck(s,f,by?.45:.8);
+    });
     wake();
+  }
+  // How to get from one note to the next: the way shows in green ahead of time, then the light travels it as the note does.
+  const MOVES={slide:"Slide",hammer:"Hammer-on",pull:"Pull-off"};
+  let nearest=[];
+  function follow(now){
+    const total=16*(last-first),at=active?Music.tickAt(track,position+track.marks[first]):tick,rate=active?total*speed()/length():1,early=Math.min(rate,total/2);
+    let seen=[];
+    if(active||view==="neck"||page>=.3)for(const m of joins){
+      const long=m.end-m.tick;let d=at-m.tick;
+      if(!active){if(nearest.includes(m.tick))seen.push({...m,d:-1,hop:0,go:0,ahead:1,glow:0,land:1});continue;}
+      if(active.node.loop)d=((d+early)%total+total)%total-early;
+      if(d<-early||d>long+rate*.6)continue;
+      const part=clamp(d/long,0,1),go=calm.matches?+(part>.6):m.kind==="slide"?Music.glide(Math.max(d,0)/m.span):ease(clamp((part-.3)/.7,0,1));
+      seen.push({...m,d,go,ahead:ease(clamp((d+early)/(rate*.25),0,1))*(d>=long?0:m.kind==="slide"?1:1-go),glow:d<0?0:1-clamp((d-long)/(rate*.6),0,1),land:d<long?1:clamp((d-long)/(rate*.3),0,1)});
+      if(m.kind==="slide"&&d>=0&&d<long)g.slide(m.string,mix(m.from,m.to,go));
+    }
+    // Two moves that would cross on one string wait their turn. Two that carry on the same way show as one chain.
+    seen=seen.filter(m=>m.d>=0||!seen.some(o=>o.string===m.string&&o.d>m.d&&o.d<o.end-o.tick&&!(o.to===m.from&&(m.to-m.from)*(o.to-o.from)>0))).sort((a,b)=>b.d-a.d);
+    for(const m of seen)if(m.kind!=="slide")m.hop=clamp(Math.abs(Guitar.between(m.from)-Guitar.between(m.to))*.42,11,20);else m.hop=0;
+    const key=seen.length?JSON.stringify(seen)+(active?now:""):"";
+    if(key!==follow.was){follow.was=key;g.trace(seen,now/1000);}
+    const box=$("move"),m=seen.find(m=>m.d>=0&&m.d<m.end-m.tick+rate*.2)||seen.findLast(m=>m.d>=0&&m.glow>.5&&!seen.some(o=>o.d<0))||seen.find(m=>m.d<0);
+    if(box){
+      box.hidden=!m;
+      if(m){
+        const text=MOVES[m.kind]+" "+m.from+" → "+m.to,[x,y]=g.project([(Guitar.between(m.from)+Guitar.between(m.to))/2,-41,8]);
+        if(box.textContent!==text)box.textContent=text;
+        box.className=m.d>=0?"now":"";box.style.transform="translate("+clamp(x,room[3]+90,W-room[1]-90).toFixed(1)+"px,"+y.toFixed(1)+"px) translate(-50%,-100%)";
+      }
+    }
+    return!!active&&seen.length>0;
   }
 
   /* ---- a tuner for the guitar in your hands */
@@ -4869,7 +4988,7 @@ const Stage=(()=>{
     const parts=partsStep(dt),wired=leadStep(dt);
     if(arm||bend.on){bend(gap<.2?gap:0);bend.on=!!arm;}
     if(parts||wired)g.moved();
-    const busy=g.step(dt,now/1000),moving=cam||turned||parts||wired||moves>0;
+    const led=follow(now),busy=g.step(dt,now/1000)||led,moving=cam||turned||parts||wired||moves>0;
     const cut=clamp(-box.top/H,0,.95);if(Math.abs(cut-(frame.cut||0))>1e-4){frame.cut=cut;g.crop(cut);g.moved();}
     $("pins").classList.toggle("away",!!from||view!=="neck"&&(turned||!!grab?.orbit)||page>.06||!!script);
     if(moving||frame.was)setPins();
