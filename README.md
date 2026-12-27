@@ -1,6 +1,6 @@
 # Hank
 
-[Find a loop](https://cruisnn.github.io/riffroom-guitar-loops/#find) · [Cruise’s riffs](https://cruisnn.github.io/riffroom-guitar-loops/#cruise) · [Try Travel Light](https://cruisnn.github.io/riffroom-guitar-loops/#try) · [Tomo and Lemmo jam loops](https://cruisnn.github.io/riffroom-guitar-loops/#jam)
+[Find a loop](https://cruisnn.github.io/Hank/#find) · [Cruise’s riffs](https://cruisnn.github.io/Hank/#cruise) · [Try Travel Light](https://cruisnn.github.io/Hank/#try) · [Tomo and Lemmo jam loops](https://cruisnn.github.io/Hank/#jam)
 
 Practise guitar with looping playback, chord names, editable tablature and optional microphone feedback. Record the rhythm first. To add bass, play the indicated guitar frets with your pedal set one octave down. Switch the effect off to play a lead. Select **Mute my part** to rehearse over the other instruments.
 
@@ -18,7 +18,7 @@ The guitar audio is synthesized. Where there is no detected bass, Hank plays the
 
 ## Optional cloud service
 
-[Deploy the analyser and player to Render](https://render.com/deploy?repo=https://github.com/cruisnn/riffroom-guitar-loops) using the free, single-instance Blueprint. Open the resulting service URL. The browser loads the large static bundle directly from GitHub Pages and checks its integrity. No OpenAI account, AI tokens, API keys or home server are used by this app.
+[Deploy the analyser and player to Render](https://render.com/deploy?repo=https://github.com/cruisnn/Hank) using the free, single-instance Blueprint. Open the resulting service URL. The browser loads the large static bundle directly from GitHub Pages and checks its integrity. No OpenAI account, AI tokens, API keys or home server are used by this app.
 
 Use a workspace with no payment method to avoid overage bills. [Render’s free service](https://render.com/docs/free) sleeps when idle, so the first request can take longer. The service accepts only a video ID. Each running instance permits two jobs at once, at most two new jobs per visitor address in ten minutes and eight total in an hour. Cache entries and counters reset if the instance restarts. Limits can reduce abuse but cannot prevent someone exhausting the free allowance. The host and music provider can impose additional limits.
 

@@ -11,7 +11,8 @@ const analyse = createService({cloudOrigin});
 // Render serves just the interface. The large static audio/model bundle is
 // fetched directly from GitHub Pages and verified by the browser.
 const home = hosted ? readFileSync(new URL("../index.html",import.meta.url),"utf8")
-  .replace('const songEndpoint="";','const songEndpoint="/v1/loops";') : null;
+  .replace('const songEndpoint="";','const songEndpoint="/v1/loops";')
+  .replace('<script src="media-','<script src="https://cruisnn.github.io/Hank/media-') : null;
 const server = createServer({ maxHeaderSize: 8192, requestTimeout: 12000, headersTimeout: 8000 }, async (req,res)=>{
   if(home && (req.method==="GET"||req.method==="HEAD") && (req.url==="/"||req.url==="/index.html")){
     res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=600","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"});
