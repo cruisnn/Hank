@@ -4590,7 +4590,7 @@ const Stage=(()=>{
   const near=a=>a-2*Math.PI*Math.round(a/(2*Math.PI)); // the same angle, at most half a turn from zero
   const calm=matchMedia("(prefers-reduced-motion: reduce)"),coarse=matchMedia("(pointer: coarse)");
   // Places on the guitar, in mm from the bridge.
-  const KNOBS=[[33.6,-56.2,14],[12.3,-94.7,14],[-16.8,-126.8,14]],SWITCH=[56,-97.3,14],JACK=[-62,-103,8],GRIP=[98,-103,39],PIVOT=[345,0,-19];
+  const KNOBS=[[33.6,-56.2,14],[12.3,-94.7,14],[-16.8,-126.8,14]],SWITCH=[56,-97.3,14],GRIP=[98,-103,39],PIVOT=[345,0,-19];
   // Where each thing lies on the boards: x, y, z and how far it is turned, in degrees. On an upright screen it all lies closer.
   const GEAR={
     wide:{pedal:[430,-330,-44.6,-20],phone:[620,-250,-44.6,-38],mic:[246,-329,-19,-43],paint:[330,300,860,269],note:[12,-97,8]},
@@ -4602,8 +4602,6 @@ const Stage=(()=>{
   let view="whole",from=null,went=0,shown=null,page=0,room=[0,0,0,0],orbit=[0,0];
   let spin=0,yaw=0,rush=[0,0],goal=0,script=null,hand=0,grab=null,arm=0,armWant=0;
   let stomped=0;
-  // The transmitter in the jack folds on a pin, in degrees: shut along the guitar's edge, or open and up out of the way.
-  const SHUT=14,OPEN=-98,fold={at:OPEN,rush:0,to:OPEN};
   let pins=[],tick=0,line=[],joins=[],ear=null,glass=null,display=null,glare=null,note=null,tall=false,gear=null;
   // The neck view rolls the guitar along its own length, in degrees. At 0 the fretboard faces you square on, as in a chord book.
   // Rolled, it tips away from you with the low E nearest, as it does when you look down at the guitar in your lap. Remembered.
@@ -4728,18 +4726,6 @@ const Stage=(()=>{
     if(name==="pedal"){stomped=.14;thunk(170);$("toggle").click();wake();}
     else if(!recording)name==="phone"?openImport():checkMenu();
   }
-  function hinge(){fold.to=fold.to===SHUT?OPEN:SHUT;wake();}
-  function foldStep(dt){
-    if(fold.at===fold.to&&!fold.rush)return false;
-    if(calm.matches){fold.at=fold.to;fold.rush=0;return true;}
-    fold.rush+=((fold.to-fold.at)*70-fold.rush*7)*dt;fold.at+=fold.rush*dt;
-    // It stops dead against the end of its travel, with a click and a small bounce.
-    if(fold.to===SHUT?fold.at>SHUT:fold.at<OPEN){
-      if(Math.abs(fold.rush)>120)thunk(620);
-      fold.at=fold.to;fold.rush*=-.22;if(Math.abs(fold.rush)<25)fold.rush=0;
-    }
-    return true;
-  }
 
   /* ---- sounds of its own */
   const kept=new Map();
@@ -4809,7 +4795,7 @@ const Stage=(()=>{
     arm+=(armWant-arm)*Math.min(dt*(armWant?14:9),1);if(Math.abs(arm-armWant)<.002)arm=armWant;
     want.arm=arm;
     stomped=Math.max(stomped-dt,0);want.foot=stomped?1:0;
-    let moved=foldStep(dt);
+    let moved=false;
     for(const k in want){
       is[k]??=want[k];if(is[k]===want[k])continue;
       const v=is[k]+(want[k]-is[k])*Math.min(dt*(k==="foot"?45:20),1);is[k]=Math.abs(want[k]-v)<.002?want[k]:v;moved=true;
@@ -4820,7 +4806,7 @@ const Stage=(()=>{
     for(let i=0;i<3;i++)p["knob"+i].turn.rotation.z=is["knob"+i];
     p.lever.turn.rotation.y=is.lever;p.arm.turn.rotation.y=is.arm*8*deg;p.bridge.turn.rotation.y=is.arm*1.2*deg;
     p.footswitch.turn.position.z=-4*is.foot;
-    p.dial0.turn.rotation.z=is.dial0;p.dial1.turn.rotation.z=is.dial1;p.dongle.turn.rotation.x=fold.at*deg;
+    p.dial0.turn.rotation.z=is.dial0;p.dial1.turn.rotation.z=is.dial1;
     for(let i=0;i<6;i++)p["tuner"+i].turn.rotation.z=is["tuner"+i]||0;
     return true;
   }
@@ -5030,7 +5016,6 @@ const Stage=(()=>{
     const knob=KNOBS.findIndex(k=>Math.hypot(k[0]-p.x,k[1]-p.y)<17);
     if(knob>=0)return{on:"knob",id:["volume","tone","speed"][knob]};
     if(Math.hypot(SWITCH[0]-p.x,SWITCH[1]-p.y)<21)return{on:"knob",id:"sound"};
-    if(Math.hypot(JACK[0]-p.x,JACK[1]-p.y)<34)return{on:"jack"};
     if(p.x>655&&p.x<866&&Math.abs(p.y)<68)return{on:"head",peg:clamp(Math.round((p.x-685.6)/24.2),0,5)};
     return{};
   }
@@ -5088,7 +5073,6 @@ const Stage=(()=>{
       if(on==="knob"&&view!=="controls")go("controls");
       if(on==="knob"&&b.hit.id==="sound"&&view==="controls"){const a=sources();set("sound",(a.indexOf(source)+1)%a.length/Math.max(a.length-1,1));}
       if(on==="dial")tuningMenu();
-      if(on==="jack")hinge();
       if(on==="head")view==="tuner"?peg(b.hit.peg):go("tuner");
       if(on==="strings")ring(b.hit);
       if(on==="back")$("setlist").click();
@@ -5254,9 +5238,10 @@ const Stage=(()=>{
   }
   function dress(g){
     sheet(g);place(g);
-    // The transmitter sits in the jack with its top facing up, so the body folds down against the side of the guitar.
+    // The transmitter sits in the jack with its top facing up and its body extended along the edge of the guitar. It doesn't move.
     const plug=g.parts.plug.holder,out=V(-.616,-.788,.33).normalize(),up=V(0,0,1).addScaledVector(out,-out.z).normalize();
     plug.position.set(-49,-88,-7.55);plug.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(up.clone().cross(out),up,out));g.root.add(plug);
+    g.parts.dongle.turn.rotation.x=14*deg;
     const face=document.createElement("canvas");face.width=672;face.height=624;display=new THREE.CanvasTexture(face);display.colorSpace=THREE.SRGBColorSpace;display.anisotropy=8;readout.was="";
     g.parts.pedal.turn.children.find(m=>m.name==="glass").material=g.surface("glass",{uniforms:{uScreen:{value:display}},fhead:"uniform sampler2D uScreen;",
       colour:"vec2 p=(vRest.xy-vec2(0.,25.))/vec2(56.,52.)+.5; if(vRest.z>40.2+6.*(vRest.y+4.)/61.5 && abs(p.x-.5)<.49 && abs(p.y-.5)<.49) base=texture(uScreen,p).rgb*1.9;"});
@@ -5279,7 +5264,6 @@ const Stage=(()=>{
       document.fonts.ready.then(()=>{paint();song();readout.was="";readout();});
       sync();then=performance.now();moves=2;
       if(!calm.matches&&!page){spin=-2*Math.PI;script={a:spin,b:0,t:0,time:1.9};}
-      setTimeout(()=>{if(fold.to===OPEN)hinge();},calm.matches||page?0:1500); // plugged in, then folded away
       frame(performance.now());
       $("stage").dataset.state="live";layPins();
     }catch(e){still(e);}
@@ -5296,7 +5280,7 @@ const Stage=(()=>{
     watch.observe($("modal"),{attributes:true,attributeFilter:["open"]});watch.observe($("hello"),{attributes:true,attributeFilter:["hidden"]});
     setTimeout(load,50);
   }
-  return{wire,song,sync,notes,wake,go,flip,hinge,pitch,reading,covers:()=>strip&&page>.5?strip:0,get live(){return g;},get view(){return view;},get state(){return{spin,yaw,roll,page,fold:fold.at,arm,effort,pins:pins.length};}};
+  return{wire,song,sync,notes,wake,go,flip,pitch,reading,covers:()=>strip&&page>.5?strip:0,get live(){return g;},get view(){return view;},get state(){return{spin,yaw,roll,page,arm,effort,pins:pins.length};}};
 })();
 
 </script>
