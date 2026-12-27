@@ -6,7 +6,7 @@ Practise guitar with looping playback, chord names, editable tablature and optio
 
 **Build from chords** takes up to eight bars. Try **Change key** for easier fingerings. **Export → Copy playable link** shares the pedal arrangement as notes and timing. Anyone with the link can hear it. Original media, filenames and microphone takes stay out of that link.
 
-The guitar on the first screen is live. Drag it to turn it over. Its knobs set volume, tone and speed, its switch chooses the sound and its arm bends the loop. The neck shows the notes, the tuners help you tune, and its lead plugs into a loop pedal, a phone for adding songs or a mic for checking your playing.
+The guitar on the first screen is live. Drag it to turn it over. Its knobs set volume, tone and speed, its switch chooses the sound and its arm bends the loop. The neck shows the notes, and the tuners help you tune. Its wireless pedal starts and stops the loop and has a dial each for tuning and pitch.
 
 ## How a song becomes a loop
 
