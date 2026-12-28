@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: riffroom-analyser
+    name: hank-analyser
     runtime: node
     plan: free
     buildCommand: node --check analyser/server.js

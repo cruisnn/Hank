@@ -1,4 +1,4 @@
-# Hank
+<h1><img src="assets/brand/logo.svg" alt="Hank" width="230"></h1>
 
 [Find a loop](https://cruisnn.github.io/Hank/#find) · [Cruise’s riffs](https://cruisnn.github.io/Hank/#cruise) · [Try Travel Light](https://cruisnn.github.io/Hank/#try) · [Tomo and Lemmo jam loops](https://cruisnn.github.io/Hank/#jam)
 

@@ -47,4 +47,4 @@ const server = createServer({ maxHeaderSize: 8192, requestTimeout: 12000, header
 });
 server.maxConnections=80;
 server.maxRequestsPerSocket=60;
-server.listen(port,publicRender?"0.0.0.0":"127.0.0.1",()=>console.log("Riffroom analyser ready"));
+server.listen(port,publicRender?"0.0.0.0":"127.0.0.1",()=>console.log("Hank analyser ready"));
