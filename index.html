@@ -1562,7 +1562,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 </pre></template>
-<script src="media-e85b73305fa5e7fa.js" integrity="sha384-6FtzMF+l5/pzgBpfGhdHkjP5EfzYaDf1HAQP1KCY7GgLK+lUfZutua9zhzS8mwZX" crossorigin="anonymous"></script>
+<script src="media-024dec85e0b9e88a.js" integrity="sha384-Ak3sheC56IoPMCsFS+kdRHHXBSagMI1QCKB0+takLoREhU5sCGtZSvk+/UFN+tIr" crossorigin="anonymous"></script>
 <script type="application/json" id="pack-tele" data-src="guitar-tele-8f556492f4f128dd.js" data-integrity="sha384-j1VkkvTxKN2RRyJMMooNXZRjZGRebl2FDuMRfPWnIOmngSdgt0THBuxvrobSifNq"></script>
 <script type="application/json" id="pack-lespaul" data-src="guitar-lespaul-742e7441c75496d4.js" data-integrity="sha384-dC50QcdUltTvwyKQL3/PQe+QpVTSadzqPtmNPVZloE/z275b2mQPxP+frgXCWZOh"></script>
 <script type="application/json" id="pack-prs" data-src="guitar-prs-cb1bbbef21bfb8d9.js" data-integrity="sha384-yxu77yG/uNmEq6HmQt+2hv5FevMCn6WThb0QL6Hf95hS0oB1XN8k7c1iOX/1They"></script>
@@ -2384,20 +2384,347 @@ globalThis.Music = (() => {
   const lemmo={
     id:"lemmo",title:"Telecaster groove",artist:"Michael Lemmo",
     video:"JYwR6cQtHLo",source:"Fender Telecaster · My Affordable Favorites",
-    start:169.215, marks:[0,2.478,4.94],
-    cue:"Punch in on the open low E. Let the C land on the & of 4, just before bar 2. Slide up to the last D shape, then tap out as the low E comes back.",
-    note:"The scratch hits from 2:40 lead into the groove. This is the next clean pass. Lightly release the strings for the x strokes. Slide the two outside notes together, muting B.",
+    start:169.215, rev:2,
+    marks:[0,2.478,4.94,7.43,9.92,12.41,14.885,17.335,19.765,22.205,24.635,27.065,29.495,31.925,34.327],
+    cue:"Start on the open low E. Play two verse passes, climb through Am7 and C/D, ride the three Em7–D–C chorus passes (with the blues fill in bar 10), then close on the returning Cmaj7.",
+    note:"Middle pickup, from 2:49. Play Bars 1–2 for the core 2-bar Em–C–D loop, or All 14 bars for the full verse, climb, chorus and blues fill. Lightly release the strings for x strokes.",
     events:[
+      // Bar 1: Em -> C (Verse pass 1)
       event(0,"0 - - - - -","Em",1.65),event(2,"12 - - - - -"),event(3,"12 - - - - -"),
       event(4,"- - 12 12 12 -","",0.63),event(5,"- - - 14 - -","",0.7,"p"),
       event(6,"- - - 12 - -"),event(7,dead),event(8,dead),event(9,dead),
       event(10,"- - - 12 x 12","",1,"/"),event(11,"- - - 14 x 14"),
       event(12,dead),event(13,dead),event(14,"8 - 10 9 8 -","C",5.72),
+      // Bar 2: C -> slide C -> slide D
       event(20,"- - 10 9 8 -","",1.96),event(22,dead),event(23,dead),
       event(24,"- 4 - - - -","",1,"/"),event(25,"- 7 - - - -"),
       event(26,"- - 5 5 - -","C"),event(27,"- - 5 5 - -"),
       event(28,"- 7 - - - -","",1,"/"),event(29,"- 9 - - - -","D"),
-      event(30,"- - 7 7 - -"),event(31,"- - 7 7 - -")
+      event(30,"- - 7 7 - -"),event(31,"- - 7 7 - -"),
+      // Bar 3: Em -> C (Verse pass 2)
+      event(32,"0 - - - - -","Em",1.5),event(35,"12 - - - - -"),
+      event(36,"- - 12 12 12 -","",0.7),event(37,"- - - 14 - -","",0.7,"p"),
+      event(38,"- - - 12 - -"),event(39,"- - - 12 - -"),event(40,dead),event(41,dead),
+      event(42,"- - - 12 x 12","",1,"/"),event(43,"- - - 14 x 14"),
+      event(44,dead),event(45,dead),event(46,"8 - 10 9 8 -","C",4.8),
+      // Bar 4: C bounce -> slide C -> slide D
+      event(50,"8 - 10 9 8 -","",1.5),event(52,"- - 10 9 8 -","",1.6),event(54,dead),event(55,dead),
+      event(56,"- 4 - - - -","",1,"/"),event(57,"- 7 - - - -"),
+      event(58,"- - 5 5 - -","C"),event(59,"- - 5 5 - -"),
+      event(60,"- 7 - - - -","",1,"/"),event(61,"- 9 - - - -","D"),
+      event(62,"- - 7 7 - -"),event(63,"- - 7 7 - -"),
+      // Bar 5: Pre-chorus Am7 -> C/D on & of 4
+      event(66,"5 - - - - -","Am7",1.4),event(68,"5 - 5 5 5 -","",2.0),event(71,"- - 5 5 5 -","",0.9),
+      event(73,"5 - - - - -","",0.9),event(74,"- - 5 5 5 5","",1.4),event(76,dead),event(77,dead),
+      event(78,"- 5 5 5 5 -","C/D",4.0),
+      // Bar 6: Driving C/D 16th-note build
+      event(82,"- 5 5 5 5 -","",1.6),event(84,"- - 5 5 5 -","",1.4),event(86,"- 5 5 5 5 -","",1.4),
+      event(88,"- - 5 5 5 -","",1.4),event(90,"- 5 5 5 5 -","",1.4),event(92,"- - 5 5 5 -","",1.4),
+      event(94,"- 5 5 5 5 -","",1.0),event(95,"- 5 5 5 5 -","",0.8),
+      // Bar 7: Chorus pass 1 (Em7 -> D -> C)
+      event(96,dead,"",0.5),event(100,"- 7 9 7 8 -","Em7",1.8),event(102,"- 7 9 7 8 -","",1.1),
+      event(104,"- 5 7 7 7 -","D",1.4),event(106,"- 5 7 7 7 -","",1.6),event(108,dead),event(109,dead),
+      event(110,"8 - 10 9 8 -","C",4.5),
+      // Bar 8: C -> slide C -> slide D
+      event(114,"8 - 10 9 8 -","",1.6),event(116,"- - 10 9 8 -","",1.6),event(118,dead),event(119,dead),
+      event(120,"- 4 - - - -","",1,"/"),event(121,"- 7 - - - -"),
+      event(122,"- - 5 5 - -","C"),event(123,"- - 5 5 - -"),
+      event(124,"- 7 - - - -","",1,"/"),event(125,"- 9 - - - -","D"),
+      event(126,"- - 7 7 - -"),event(127,"- - 7 7 - -"),
+      // Bar 9: Chorus pass 2 (Em7 -> D -> C)
+      event(128,dead,"",0.5),event(132,"- 7 9 7 8 -","Em7",1.8),event(134,"- 7 9 7 8 -","",1.2),
+      event(136,"- 5 7 7 7 -","D",1.4),event(138,"- 5 7 7 7 -","",1.6),event(140,dead),event(141,dead),
+      event(142,"8 - 10 9 8 -","C",4.5),
+      // Bar 10: C -> Blues pentatonic solo fill!
+      event(146,"8 - 10 9 8 -","",1.6),event(148,"- - 10 9 8 -","",1.8),event(151,dead),
+      event(152,"- - - - - 11","",1,"/"),event(153,"- - - - - 12","",1.0),
+      event(154,"- - - - 10 -","",1,"h"),event(155,"- - - - 12 -","",1,"p"),
+      event(156,"- - - - 10 -","",0.9),event(157,"- - - 13 - -","",0.9),
+      event(158,"- - - 9 - -","",0.9),event(159,"- - 12 12 - -","",1.0),
+      // Bar 11: Chorus pass 3 (Em7 -> D -> C)
+      event(160,dead,"",0.5),event(164,"- 7 9 7 8 -","Em7",1.8),event(166,"- 7 9 7 8 -","",1.2),
+      event(168,"- 5 7 7 7 -","D",1.4),event(170,"- 5 7 7 7 -","",1.6),event(172,dead),event(173,dead),
+      event(174,"8 - 10 9 8 -","C",4.5),
+      // Bar 12: C -> slide C -> slide D
+      event(178,"8 - 10 9 8 -","",1.6),event(180,"- - 10 9 8 -","",1.6),event(182,dead),event(183,dead),
+      event(184,"- 4 - - - -","",1,"/"),event(185,"- 7 - - - -"),
+      event(186,"- - 5 5 - -","C"),event(187,"- - 5 5 - -"),
+      event(188,"- 7 - - - -","",1,"/"),event(189,"- 9 - - - -","D"),
+      event(190,"- - 7 7 - -"),event(191,"- - 7 7 - -"),
+      // Bar 13: Pre-bridge climb (Am7 -> C/D)
+      event(196,"5 - 5 5 5 -","Am7",2.0),event(198,"- - 5 5 5 -","",1.2),event(199,"- - 5 5 5 -","",1.0),
+      event(202,"- - 5 5 5 -","",1.2),event(203,"- - 5 5 5 -","",1.0),
+      event(206,"- 5 5 5 5 -","C/D",4.0),
+      // Bar 14: C/D -> D -> high pickup into shimmer bridge
+      event(210,"- 5 5 5 5 -","",1.6),event(212,"- 5 5 5 5 -","",1.6),
+      event(216,"- 5 7 7 7 -","D",1.6),event(218,"- - - - - 7","",1.4),
+      event(220,"- - - 7 - -","",1.6),event(222,"- - - - - 7","",1.5)
+    ]
+  };
+  const lemmoshimmer={
+    id:"lemmoshimmer",title:"Telecaster shimmer & breakdown, 3:23",artist:"Michael Lemmo",
+    video:"JYwR6cQtHLo",source:"Fender Telecaster · My Affordable Favorites",
+    start:203.542, rev:1,
+    marks:[0,2.345,4.69,7.001,9.323,11.633,13.932,16.258,18.587,20.956,23.313,25.704,28.073],
+    cue:"Start on the shimmering Cmaj9 at fret 8. Ride four Cmaj9–Em–D passes (bars 1–8), then drop into the driving Em7–Bm7–C/D breakdown (bars 9–12).",
+    note:"Middle pickup bridge section from 3:23. Use Bars 1–8 for the high shimmering groove or Bars 9–12 for the Em7–Bm7 breakdown.",
+    events:[
+      // Bars 1-2: Cmaj9 -> Em -> D (Pass 1)
+      event(0,"8 - 10 9 8 10","Cmaj9",3.5),event(4,"8 - 10 9 8 10","",2.0),event(6,"8 - 10 9 8 -","",1.6),
+      event(8,"8 - 10 9 8 10","",2.0),event(11,"- - 9 9 8 -","",1.0),
+      event(12,"- - 14 12 12 15","Em",1.5),event(14,"- - 14 12 12 15","",1.6),
+      event(16,"- - 12 11 10 14","D",2.5),event(19,"- - 12 11 10 14","",1.8),event(22,"- - 12 11 10 -","",1.6),
+      event(24,"- - 12 11 10 14","",1.8),event(28,"- - - - - 10","",1.4),event(30,"- - 9 11 - -","",1.4),
+      // Bars 3-4: Cmaj9 -> Em -> D (Pass 2)
+      event(32,"8 - 10 9 8 10","Cmaj9",3.5),event(36,"8 - 10 9 8 -","",2.0),event(40,"8 - 10 9 8 -","",1.8),
+      event(43,"- - 9 9 8 -","",1.0),event(45,"- - - 12 12 -","Em",1.4),event(46,"- - - 12 12 -","",1.4),
+      event(48,"- - 12 11 10 14","D",3.0),event(52,"- - 12 11 10 -","",1.8),event(54,"- - 12 11 10 14","",1.8),
+      event(56,"- - 12 11 10 14","",2.0),event(60,"- - - 14 10 12","",1.5),event(62,"- - - 11 12 -","",1.4),
+      // Bars 5-6: Cmaj9 -> Em -> D (Pass 3)
+      event(64,"8 - 10 9 8 10","Cmaj9",3.5),event(68,"8 - 10 9 8 -","",2.0),event(71,"8 - 10 9 8 -","",1.4),
+      event(73,"8 - 10 9 8 -","",1.6),event(76,"- - 14 12 12 15","Em",1.6),event(78,"- - 14 12 12 15","",1.6),
+      event(80,"- - 12 11 10 14","D",3.0),event(84,"- - 12 11 10 -","",1.8),event(86,"- - 12 11 10 14","",1.8),
+      event(88,"- - 12 11 10 14","",1.8),event(90,"- - - - - 15","",1.5),event(94,"- - - 11 12 -","",1.4),
+      // Bars 7-8: Cmaj9 -> D driving push into breakdown
+      event(96,"8 - 10 9 8 10","Cmaj9",2.5),event(100,"- - - - 12 -","",1.4),event(102,"8 - 10 9 8 -","",2.0),
+      event(106,"8 - 10 9 8 -","",1.8),event(108,"- - - - - 15","",1.4),event(110,"- - - 12 12 15","",1.5),
+      event(113,"- 5 7 7 7 -","D",2.5),event(116,"- 5 7 7 7 -","",1.8),event(118,"- 5 7 7 7 -","",1.6),
+      event(120,"- 5 7 7 7 -","",1.8),event(122,"- 5 7 7 7 -","",1.5),event(124,"- 5 7 7 7 -","",1.4),
+      event(126,"0 7 9 9 - -","Em",1.5),
+      // Bars 9-10: Breakdown pass 1 (Em7 -> Bm7 -> C/D)
+      event(128,"- 7 9 7 8 7","Em7",2.2),event(130,"- 7 9 7 8 -","",1.6),event(132,"- 7 9 7 8 -","",1.6),
+      event(134,"- 7 9 7 8 -","",1.4),event(136,"7 - 7 7 7 -","Bm7",2.0),event(138,"7 - 7 7 7 -","",1.8),
+      event(142,"- 5 5 5 5 -","C/D",3.0),
+      event(146,"- 5 5 5 5 -","",1.8),event(148,"- - 5 5 5 -","",1.8),event(152,"- 5 5 5 5 -","",2.0),
+      event(156,"- 5 5 5 5 -","",1.8),
+      // Bars 11-12: Breakdown pass 2 (Em7 -> Bm7 -> C/D -> chromatic walk)
+      event(160,"- 7 9 7 8 7","Em7",2.2),event(162,"- 7 9 7 8 -","",1.6),event(164,"- 7 9 7 8 -","",1.6),
+      event(166,"- 7 9 7 8 -","",1.4),event(168,"7 - 7 7 7 -","Bm7",2.0),event(170,"7 - 7 7 7 -","",1.8),
+      event(174,"- 5 5 5 5 -","C/D",2.8),
+      event(178,"- 5 5 5 5 -","",1.6),event(180,"- - 7 7 7 -","D",1.2),event(182,"- - - 8 8 -","",1.0),
+      event(183,"- - - 10 12 -","",1.0),event(185,"- - - 11 11 -","",1.2),event(187,"- - 5 5 5 -","C",1.4),
+      event(190,"- - - 4 - -","",1.2)
+    ]
+  };
+  const lemmooutro={
+    id:"lemmooutro",title:"Telecaster funk outro, 4:02",artist:"Michael Lemmo",
+    video:"JYwR6cQtHLo",source:"Fender Telecaster · My Affordable Favorites",
+    start:242.110, rev:1,
+    marks:[0,2.218,4.423,6.629,8.893,10.948,13.19],
+    cue:"Lock into frets 5 to 8: hit the C triad on 5, bounce F#–G–B on the B and high e strings, and stab the low B on beat 4. Loop Bars 1–4 for the riff, or all 6 bars for the walkdown.",
+    note:"Middle pickup outro from 4:02. Bars 1–4 repeat the exact same percussive 1-bar funk figure; Bars 5–6 walk down Em–D–C–D–Am7–B7.",
+    events:[
+      // Bar 1
+      event(0,"- - 5 5 5 -","C",1.2),event(1,"- - - - 7 -","",0.9,"h"),event(2,"- - - - 8 -","",0.9),event(3,"- - - - - 7","",1.2),
+      event(4,dead,"",0.5),event(6,"- - 5 5 5 -","C",1.0),event(7,"- - - - 7 -","",0.9,"h"),event(8,"- - - - 8 -","",0.9),event(9,"- - - - - 7","",1.2),
+      event(12,"7 - - - - -","Bm7",1.4),event(13,"- - - 7 7 -","",1.1),
+      // Bar 2
+      event(16,"- - 5 5 5 -","C",1.0),event(17,"- - - - 7 -","",0.9,"h"),event(18,"- - - - 8 -","",0.9),event(19,"- - - - - 7","",1.2),
+      event(20,dead,"",0.5),event(22,"- - 5 5 5 -","C",1.0),event(23,"- - - - 7 -","",0.9,"h"),event(24,"- - - - 8 -","",0.9),event(25,"- - - - - 7","",1.2),
+      event(28,"7 - - - - -","Bm7",1.4),event(29,"- - - 7 7 -","",1.1),
+      // Bar 3
+      event(32,"- - 5 5 5 -","C",1.0),event(33,"- - - - 7 -","",0.9,"h"),event(34,"- - - - 8 -","",0.9),event(35,"- - - - - 7","",1.2),
+      event(36,dead,"",0.5),event(38,"- - 5 5 5 -","C",1.0),event(39,"- - - - 7 -","",0.9,"h"),event(40,"- - - - 8 -","",0.9),event(41,"- - - - - 7","",1.2),
+      event(44,"7 - - - - -","Bm7",1.4),event(45,"- - - 7 7 -","",1.1),
+      // Bar 4
+      event(48,"- - 5 5 5 -","C",1.0),event(49,"- - - - 7 -","",0.9,"h"),event(50,"- - - - 8 -","",0.9),event(51,"- - - - - 7","",1.2),
+      event(52,dead,"",0.5),event(54,"- - 5 5 5 -","C",1.0),event(55,"- - - - 7 -","",0.9,"h"),event(56,"- - - - 8 -","",0.9),event(57,"- - - - - 7","",1.2),
+      event(60,"7 - - - - -","Bm7",1.4),event(61,"- - - 7 7 -","",1.1),
+      // Bar 5: Walkdown Em -> D -> C -> D
+      event(64,"- 7 9 9 8 7","Em",3.0),event(68,"- 5 7 7 7 -","D",1.8),
+      event(70,"- 3 5 5 5 -","C",1.8),event(72,"- 5 7 7 7 -","D",3.0),event(76,"- - 5 5 5 -","",1.6),
+      // Bar 6: Am7 -> B7 finish
+      event(80,"5 - 5 5 5 -","Am7",6.5),event(88,"- 2 1 2 0 2","B7",7.5)
+    ]
+  };
+  const lemmorock={
+    id:"lemmorock",title:"Telecaster rock riff, 1:25",artist:"Michael Lemmo",
+    video:"JYwR6cQtHLo",source:"Fender Telecaster · My Affordable Favorites",
+    start:85.404, rev:1,
+    marks:[0,1.816,3.634,5.436,7.245,9.056,10.873,12.666,14.455,16.276,18.1,19.896,21.705],
+    cue:"Chug palm-muted open low E between the bright E, G, D and A–Asus4–A stabs for 8 bars, then open up into the 4-bar B to A chorus. Close as the E5 riff comes back.",
+    note:"Bridge pickup opening song ('For Leonard') from 1:25. Bars 1–8 are four passes of the main 2-bar riff; Bars 9–12 are the B–A chorus.",
+    events:[
+      // Bars 1-2 (Pass 1)
+      event(0,"0 2 2 1 0 -","E",1.5),event(2,"0 - - - - -","",1.2),event(4,"0 - - - - -","",1.2),
+      event(6,"3 - 5 4 3 -","G",1.8),event(8,"0 - - - - -","",1.4),event(10,"0 - - - - -","",1.4),event(12,"0 2 2 - - -","",1.4),
+      event(14,"- - 0 2 3 2","D",1.8),
+      event(16,"0 - - - - -","",1.4),event(18,"0 - - - - -","",1.4),event(20,"- 0 2 2 2 -","A",1.6),
+      event(22,"0 - - - - -","",1.2),event(24,"- 0 2 2 3 -","Asus4",1.6),event(26,"- 0 2 2 2 -","A",1.6),
+      event(28,"0 - - - - -","",1.4),event(30,"0 2 2 - - -","",1.4),
+      // Bars 3-4 (Pass 2)
+      event(32,"0 2 2 1 0 -","E",1.5),event(34,"0 - - - - -","",1.2),event(36,"0 - - - - -","",1.2),
+      event(38,"3 - 5 4 3 -","G",1.8),event(40,"0 - - - - -","",1.4),event(42,"0 - - - - -","",1.4),event(44,"0 2 2 - - -","",1.4),
+      event(46,"- - 0 2 3 2","D",1.8),
+      event(48,"0 - - - - -","",1.4),event(50,"0 - - - - -","",1.4),event(52,"- 0 2 2 2 -","A",1.6),
+      event(54,"0 - - - - -","",1.2),event(56,"- 0 2 2 3 -","Asus4",1.6),event(58,"- 0 2 2 2 -","A",1.6),
+      event(60,"0 - - - - -","",1.4),event(62,"0 2 2 - - -","",1.4),
+      // Bars 5-6 (Pass 3)
+      event(64,"0 2 2 1 0 -","E",1.5),event(66,"0 - - - - -","",1.2),event(68,"0 - - - - -","",1.2),
+      event(70,"3 - 5 4 3 -","G",1.8),event(72,"0 - - - - -","",1.4),event(74,"0 - - - - -","",1.4),event(76,"0 2 2 - - -","",1.4),
+      event(78,"- - 0 2 3 2","D",1.8),
+      event(80,"0 - - - - -","",1.4),event(82,"0 - - - - -","",1.4),event(84,"- 0 2 2 2 -","A",1.6),
+      event(86,"0 - - - - -","",1.2),event(88,"- 0 2 2 3 -","Asus4",1.6),event(90,"- 0 2 2 2 -","A",1.6),
+      event(92,"0 - - - - -","",1.4),event(94,"0 2 2 - - -","",1.4),
+      // Bars 7-8 (Pass 4)
+      event(96,"0 2 2 1 0 -","E",1.5),event(98,"0 - - - - -","",1.2),event(100,"0 - - - - -","",1.2),
+      event(102,"3 - 5 4 3 -","G",1.8),event(104,"0 - - - - -","",1.4),event(106,"0 - - - - -","",1.4),event(108,"0 2 2 - - -","",1.4),
+      event(110,"- - 0 2 3 2","D",1.8),
+      event(112,"0 - - - - -","",1.4),event(114,"0 - - - - -","",1.4),event(116,"- 0 2 2 2 -","A",1.6),
+      event(118,"0 - - - - -","",1.2),event(120,"- 0 2 2 3 -","Asus4",1.6),event(122,"- 0 2 2 2 -","A",1.6),
+      event(124,"0 - - - - -","",1.4),event(126,"0 - - - - -","",1.0),
+      // Bars 9-10: B power-chord chorus
+      event(128,"- 2 4 4 4 -","B",2.0),event(130,"- 2 4 4 4 -","",1.6),event(132,"- 2 4 4 4 -","",1.6),event(134,"- 2 4 4 4 -","",1.6),
+      event(136,"- 2 4 4 4 -","",1.6),event(138,"- 2 4 4 4 -","",1.6),event(140,"- 2 4 4 4 -","",1.6),event(142,"- 2 4 4 4 -","",1.6),
+      event(144,"- 2 4 4 4 -","B",1.8),event(146,"- 2 4 4 4 -","",1.6),event(148,"- 2 4 4 4 -","",1.6),event(150,"- 2 4 4 4 -","",1.6),
+      event(152,"- 2 4 4 4 -","",1.6),event(154,"- 2 4 4 4 -","",1.6),event(156,"- 2 4 4 4 -","",1.4),
+      // Bars 11-12: A power-chord chorus
+      event(158,"- 0 2 2 2 -","A",2.0),event(160,"- 0 2 2 2 -","",1.8),event(162,"- 0 2 2 2 -","",1.6),event(164,"- 0 2 2 2 -","",1.6),
+      event(166,"- 0 2 2 2 -","",1.6),event(168,"- 0 2 2 2 -","",1.6),event(170,"- 0 2 2 2 -","",1.6),event(172,"- 0 2 2 2 -","",1.6),
+      event(174,"- 0 2 2 2 -","",1.6),event(176,"- 0 2 2 2 -","A",1.8),event(178,"- 0 2 2 2 -","",1.6),event(180,"- 0 2 2 2 -","",1.6),
+      event(182,"- 0 2 2 2 -","",1.6),event(184,"- 0 2 2 2 -","",1.6),event(186,"- 0 2 2 2 -","",1.6),event(188,"- 0 2 2 2 -","",1.8)
+    ]
+  };
+  const lemmoneck={
+    id:"lemmoneck",title:"Telecaster thumb groove, 4:34",artist:"Michael Lemmo",
+    video:"JYwR6cQtHLo",source:"Fender Telecaster · My Affordable Favorites",
+    start:274.200, rev:1, handTab:true,
+    marks:[0,2.465,4.934,7.395,9.857,12.275,14.687,17.145,19.6],
+    cue:"Play the octaves with thumb and fingers (muting the string between): D–F–G with the chromatic F# to G slide. Every fourth bar climbs up to B–C–A–G–F.",
+    note:"Neck pickup funky octave groove from 4:34. Keep the muting tight between the D and B strings so each octave pops cleanly.",
+    events:[
+      // Bar 1
+      event(0,"- 5 - 7 - -","Dm",1.8),event(2,"- - 3 - 6 -","",1.5),event(4,"- - 5 - 8 -","G7",1.8),
+      event(6,"- - 4 - 7 -","",1,"/"),event(7,"- - 5 - 8 -","",2.4),event(10,"- - 3 - 6 -","",1.5),
+      event(12,"- - 5 - 8 -","",1.8),event(15,"- - 5 - 8 -","",2.0),
+      // Bar 2
+      event(16,"- - 5 - 8 -","",1.8),event(20,"- - 5 - 8 -","",1.6),
+      event(22,"- - 4 - 7 -","",1,"/"),event(23,"- - 5 - 8 -","",2.2),event(26,"- - 5 - 8 -","",1.5),
+      event(29,"- - 7 - 10 -","",2.4),
+      // Bar 3
+      event(32,"- 5 - 7 - -","Dm",1.8),event(34,"- - 3 - 6 -","",1.5),event(36,"- - 5 - 8 -","G7",1.8),
+      event(38,"- - 4 - 7 -","",1,"/"),event(39,"- - 5 - 8 -","",2.4),event(42,"- - 3 - 6 -","",1.5),
+      event(44,"- - 5 - 8 -","",1.8),event(47,"- - 5 - 8 -","",2.0),
+      // Bar 4: Octave turnaround B->C->A->G->F
+      event(48,"- - 5 - 8 -","",1.5),event(50,"- - 3 - 6 -","",1.5),event(52,"- - 5 - 8 -","",1.5),
+      event(54,"- - 9 - 12 -","",1,"/"),event(55,"- - 10 - 13 -","",1.8),event(57,"- - 7 - 10 -","",1.5),
+      event(58,"- - 5 - 8 -","",1.5),event(60,"- - 3 - 6 -","",2.0),event(63,"- 5 - 7 - -","",1.0),
+      // Bar 5
+      event(64,"- 5 - 7 - -","Dm",1.8),event(66,"- - 3 - 6 -","",1.5),event(68,"- - 5 - 8 -","G7",1.8),
+      event(70,"- - 4 - 7 -","",1,"/"),event(71,"- - 5 - 8 -","",2.4),event(74,"- - 3 - 6 -","",1.5),
+      event(76,"- - 5 - 8 -","",1.8),event(78,"- - 4 - 7 -","",1,"/"),event(79,"- - 5 - 8 -","",1.8),
+      // Bar 6
+      event(80,"- - 5 - 8 -","",1.6),event(82,"- - 3 - 6 -","",1.5),event(84,"- - 5 - 8 -","",1.6),
+      event(86,"- - 4 - 7 -","",1,"/"),event(87,"- - 5 - 8 -","",1.8),event(88,"- - 3 - 6 -","",1.6),
+      event(90,"- - 5 - 8 -","",1.6),event(93,"- - 7 - 10 -","",2.4),
+      // Bar 7
+      event(96,"- 5 - 7 - -","Dm",1.8),event(98,"- - 3 - 6 -","",1.5),event(100,"- - 5 - 8 -","G7",1.8),
+      event(102,"- - 4 - 7 -","",1,"/"),event(103,"- - 5 - 8 -","",2.4),event(106,"- - 3 - 6 -","",1.5),
+      event(108,"- - 5 - 8 -","",1.6),event(110,"- - 9 - 12 -","",1,"/"),event(111,"- - 10 - 13 -","",1.6),
+      // Bar 8: Double turnaround
+      event(113,"- - 7 - 10 -","",1.4),event(114,"- - 5 - 8 -","",1.4),event(116,"- - 3 - 6 -","",1.6),
+      event(118,"- - 9 - 12 -","",1,"/"),event(119,"- - 10 - 13 -","",1.6),event(121,"- - 7 - 10 -","",1.4),
+      event(122,"- - 5 - 8 -","",1.6),event(125,"- - - 7 - -","",1.4),event(126,"- - - 10 - -","",1.6)
+    ]
+  };
+  const lemmoblues={
+    id:"lemmoblues",title:"Telecaster Dm7 groove & fill, 4:54",artist:"Michael Lemmo",
+    video:"JYwR6cQtHLo",source:"Fender Telecaster · My Affordable Favorites",
+    start:294.448, rev:1,
+    cue:"Ride the chunky C/D (Dm11) groove, hit the bluesy lead fill in bar 4, then drive through Cadd9 and Bb in bars 7–8 before settling back on C/D.",
+    note:"Neck pickup chordal groove from 4:54, bridging the thumb groove into the fingerpicked solo. Watch the C/D shape at fret 5.",
+    marks:[0,2.531,5.062,7.502,9.973,12.446,14.895,17.032,19.522,21.734,23.789],
+    events:[
+      // Bar 1: Dm11 / C/D groove
+      event(0,"- 5 - - - -","Dm11",2.5),event(4,"- 5 - - - -","",1.6),event(6,"- 5 5 5 5 -","C/D",2.0),
+      event(8,"- - 5 5 5 -","",1.8),event(10,"- 5 5 5 5 -","",1.8),event(12,"- 5 5 5 5 -","",1.8),event(14,"- 5 5 5 5 -","",1.8),
+      // Bar 2
+      event(16,"- 5 5 5 5 -","C/D",1.8),event(18,"- 5 5 5 5 -","",1.8),event(20,"- 5 5 5 5 -","",1.8),
+      event(22,"- 5 5 5 5 -","",2.0),event(26,"- 5 - - - 5","",1.8),
+      // Bar 3: Groove -> pickup into blues fill
+      event(32,"- 5 5 5 5 -","C/D",2.5),event(36,"- 5 - - - -","",1.6),event(38,"- 5 - - - -","",1.6),
+      event(40,"- 5 5 5 5 -","",1.8),event(42,"- 5 - - - -","",1.6),
+      event(46,"- - - - - 8","",1.0),event(47,"- - - - 10 12","",1.2),
+      // Bar 4: Expressive blues fill in D minor
+      event(50,"- - - - 8 -","",1,"h"),event(51,"- - - - 9 -","",1,"p"),event(52,"- - - - 8 -","",1,"p"),
+      event(53,"- - - - 6 -","",1,"h"),event(54,"- - - - 8 -","",1,"p"),event(55,"- - - - 7 -","",1.8),
+      event(58,"- - - - 6 -","",1.4),event(60,"- - - - 10 -","",1.8),
+      // Bar 5: Driving C/D
+      event(64,"- 5 5 5 5 -","C/D",2.2),event(68,"- 5 5 5 5 -","",1.8),event(70,"- 5 5 5 5 -","",1.8),
+      event(72,"- 5 5 5 5 -","",1.8),event(74,"- - 5 5 5 -","",1.8),event(76,"- - 5 5 5 -","",1.8),event(78,"- - 5 5 5 -","",1.6),
+      // Bar 6: C/D -> walk into C
+      event(80,"- - 5 5 5 -","",1.8),event(82,"- 5 5 5 5 -","",1.8),event(84,"- - 5 5 5 -","",1.8),event(86,"- - 5 5 5 -","",1.6),
+      event(88,"- 2 - - - -","",1,"/"),event(89,"- 3 5 5 5 -","C",2.5),event(94,"- - 5 5 5 -","",1.8),
+      // Bar 7: Cadd9 -> Bb turnaround
+      event(96,"8 - 10 9 8 10","Cadd9",2.0),event(98,"8 - 10 9 8 10","",1.8),event(100,"8 - 10 9 8 10","",1.8),event(103,"8 - 10 9 8 10","",1.6),
+      event(106,"- 1 3 3 3 -","Bb",2.0),event(108,"6 8 8 7 6 -","",2.0),event(110,"6 8 8 7 6 -","",1.8),
+      // Bar 8: Bb drive -> D turnaround
+      event(112,"6 8 8 7 6 -","Bb",2.0),event(114,"6 8 8 7 6 -","",1.8),event(116,"6 8 8 7 6 -","",1.8),
+      event(118,"6 8 8 7 6 -","",1.8),event(120,"6 8 8 7 6 -","",1.8),event(122,"- - 7 7 6 -","",1.6),
+      event(124,"- 5 7 7 6 -","Dm",2.2),
+      // Bar 9-10: Settling C/D into solo
+      event(130,"- 5 5 5 5 -","C/D",2.0),event(132,"- 5 5 5 5 -","",2.0),event(135,"- 5 5 5 5 -","",2.0),
+      event(137,"- - 5 5 5 -","",2.0),event(140,"- - 5 5 5 -","",1.8),event(142,"- - 5 5 5 -","",1.8),
+      event(144,"- - 5 5 5 -","C/D",1.8),event(146,"- 5 5 5 5 -","",1.8),event(148,"- - 5 5 5 -","",1.8),
+      event(151,"- 5 5 5 5 -","",1.8),event(153,"- 5 5 5 5 -","",1.8),event(156,"- - 5 5 5 -","",1.4),
+      event(158,"0 0 2 - - -","A",1.5)
+    ]
+  };
+  const lemmosolo={
+    id:"lemmosolo",title:"Telecaster neck solo, 5:18",artist:"Michael Lemmo",
+    video:"JYwR6cQtHLo",source:"Fender Telecaster · My Affordable Favorites",
+    start:318.237, rev:1, handTab:true,
+    cue:"Fingerpick the lush Dm7–F6–C6–Gm7 solo (bars 1–8) with the high hammer-on fills, kick back into the C/D groove (bars 9–11), then play the descending Bb–Am–Gm7 climax run (bars 12–13).",
+    note:"Neck pickup melodic solo and climax from 5:18. Loop Bars 1–8 to practise just the fingerpicked chord-melody solo, or All 13 bars for the full climax run.",
+    marks:[0,2.345,4.76,7.117,9.578,11.981,14.431,16.881,19.446,21.722,24.125,26.436,28.967,31.277],
+    events:[
+      // Bar 1: Dm7 arpeggio
+      event(0,"- 5 7 5 6 -","Dm7",2.4),event(2,"- - 7 - - -","",1.6),event(4,"- - - - - 5","",2.0),
+      event(6,"- 5 - 5 6 -","",2.0),event(8,"- - 7 - - -","",1.6),event(10,"- 5 - 5 6 -","",1.8),
+      event(12,"- - - - - 5","",1.4),event(13,"- 5 7 5 - -","",1.2),event(14,"- 6 - - - -","",1,"/"),event(15,"- 8 - - - -","",1.4),
+      // Bar 2: F6 / Fmaj7
+      event(16,"- 8 10 10 10 -","F6",2.2),event(18,"- 8 10 10 10 -","",2.0),event(20,"- - - 10 - 10","",2.0),
+      event(22,"- - - 10 10 -","",1.8),event(24,"- - 10 10 - -","",1.8),event(26,"- 8 10 - 10 -","",1.8),
+      event(28,"- - - 10 - 10","",1.6),event(30,"- - - 9 - -","",1.5),
+      // Bar 3: C6
+      event(32,"8 - 10 9 10 -","C6",2.4),event(34,"- - - 9 - -","",1.8),event(36,"- - - - 10 -","",2.2),
+      event(38,"- - 10 9 - 12","",2.0),event(40,"8 - - - - -","",1.8),event(42,"- - 10 - - -","",1.6),
+      event(44,"- - - 9 10 -","",2.0),
+      // Bar 4: Gm7 + high F5 hammer/pull fill!
+      event(48,"- 10 12 10 11 -","Gm7",2.0),event(50,"- - - - 11 -","",1.8),
+      event(52,"- - - - - 10","",1,"h"),event(53,"- - - - - 13","",1,"p"),event(54,"- - - - - 10","",1.6),
+      event(56,"- - - - 11 10","",1.8),event(58,"- 10 12 - - 10","",1.8),event(60,"- - - - 11 10","",1.8),
+      event(62,"- - 12 - - -","",1.4),
+      // Bar 5: Dm7 with high C5 -> A4 -> F4 -> G4 -> F4 melody
+      event(64,"- 5 7 5 6 -","Dm7",2.2),event(66,"- - - 5 - -","",1.8),
+      event(68,"- 5 - - - 5","",1,"h"),event(69,"- - - - - 8","",1,"p"),event(70,"- 5 - - - 5","",1.8),
+      event(72,"- - - - 6 -","",1,"h"),event(73,"- - - - 8 -","",1,"p"),event(74,"- - - - 6 -","",1.8),
+      event(76,"- 5 7 - - -","",2.0),
+      // Bar 6: F6 high cascade
+      event(80,"- 8 10 10 10 10","F6",2.4),event(84,"- 8 - 10 - 10","",2.2),event(87,"- - - 10 10 10","",1.6),
+      event(88,"- 8 - 10 - 10","",1.8),event(90,"- - 10 10 - 13","",1.8),event(92,"- - - - - 10","",1.8),
+      event(94,"- - - - 7 -","",1,"p"),event(95,"- - - - 5 -","",1.6),
+      // Bar 7: C6
+      event(96,"8 - 10 9 - -","C6",2.4),event(97,"- - - 9 10 -","",1.8),event(100,"8 - 10 9 - -","",2.0),
+      event(102,"- - - - 10 -","",2.2),event(105,"- - - 9 - -","",2.2),event(110,"- - 9 - - -","",1.4),
+      // Bar 8: Gm7 rhythmic turn back to groove
+      event(112,"- 10 12 10 11 -","Gm7",2.0),event(114,"- - - - 11 -","",1.6),event(115,"- 10 12 - 11 10","",1.6),
+      event(116,"- - - 10 10 -","",1.6),event(118,"- - - 10 11 -","",1.6),event(120,"- - 12 10 10 -","",1.6),
+      event(122,"- - 12 - 11 -","",1.6),event(124,"- - 12 10 - -","",1.6),event(126,"- - 12 - - -","",1.4),
+      // Bar 9-11: Climax groove return (Dm7 -> C/D)
+      event(128,"- 5 7 5 6 -","Dm7",2.4),event(135,"- 5 5 5 5 -","C/D",2.8),event(140,"- 5 - - - -","",1.6),event(142,"- 5 5 5 5 -","",2.0),
+      event(144,"- 5 5 5 5 -","C/D",1.8),event(146,"- 5 5 5 5 -","",1.8),event(148,"- - 5 5 5 -","",1.8),
+      event(150,"- 5 5 5 5 -","",1.8),event(152,"- - 5 5 5 -","",1.8),event(156,"- 5 5 5 5 -","",1.8),event(158,"- 5 5 5 5 -","",1.6),
+      event(163,"- 5 7 5 6 -","Dm7",2.5),event(169,"- 5 - - - -","",1.6),event(170,"- - 5 5 5 -","C/D",2.0),
+      event(173,"- 5 - - - -","",1.4),event(174,"- 5 5 5 5 -","",2.0),
+      // Bar 12: C/D stabs -> high descending solo run!
+      event(176,"- 5 5 5 5 -","C/D",1.8),event(178,"- - 5 5 5 -","",1.8),event(180,"- 5 5 5 5 -","",2.0),
+      event(184,"- - - - - 10","",1.2),event(185,"- - - - 10 -","",1.0),event(186,"- - - - - 8","",1.2),
+      event(187,"- - - - 6 -","",1.0),event(188,"- - - 7 8 -","",1.4),event(190,"- - - 5 6 -","",1.8),
+      // Bar 13: Climax descending walkdown Bb -> Am -> Gm7 -> A -> B
+      event(192,"- - 8 5 6 -","Bb",2.4),event(195,"- - 7 5 - -","Am",2.2),
+      event(198,"- - 5 5 6 -","Gm7",2.4),event(201,"- - 5 5 - -","",1.4),event(202,"- - 5 5 6 -","",1.4),
+      event(203,"- - 7 - 6 -","Dm",1.8),event(207,"- 2 - - - -","",1.2)
     ]
   };
   const govan={
@@ -2448,7 +2775,7 @@ globalThis.Music = (() => {
     }
     if(!start && end===track.marks.length-1)out.push(track.cue);
     out.push(track.note,"Playable arrangement. Inner voices, fills and muted strums are approximate.");
-    if(track.video||track.youtubeId)out.push("https://www.youtube.com/watch?v="+(track.video||track.youtubeId)+"&t="+Math.floor(track.start+track.marks[start])+"s");
+    if(track.video)out.push("https://www.youtube.com/watch?v="+track.video+"&t="+Math.floor(track.start+track.marks[start])+"s");
     return out.join("\n");
   }
   const jamopen={
@@ -2487,7 +2814,7 @@ globalThis.Music = (() => {
     note:"Last phrase before the talking, written as numbered tab on the same sixteenth grid. From 5:37.",
     events:[event(0,"- - - - - 7","C#m",0.9),event(2,"- - - - - 9","",0.9),event(4,"- - - - - 4","",0.8),event(6,"- - - - - 4","",0.8),event(8,"- - - - - 4","",0.8),event(9,"- - - - - 4","",0.7),event(11,"- - - - - 2","",0.8),event(13,"- - - - - 0","",0.9),event(15,"- - - - 4 -","",0.8),event(16,"- - - - 2 -","C#m",0.9),event(18,"- - - - 4 -","",0.8),event(20,"- - - - 4 -","",0.8),event(22,"- 0 2 2 2 0","A",1.1),event(24,"- - - - - 0","",0.8),event(26,"- - - - 0 -","",0.8),event(29,"- - - - 0 -","",0.7),event(30,"- - - - 0 -","",0.7),event(31,"- - - - 0 -","",0.7),event(32,"- - - - - 0","A",0.8),event(33,"- - - - 0 -","",0.7),event(34,"- - - - 2 -","",0.8),event(40,"- - - - 2 -","",0.8),event(42,"- - - - 0 -","",0.7),event(44,"- - 4 - - -","",0.8),event(46,"- - 2 - - -","",0.8),event(48,"- - - 1 - -","C#m",0.9),event(51,"- - - - 0 -","",0.7),event(53,"- - - - 2 -","",0.8),event(55,"- - - - - 0","",0.8),event(56,"- - - - 0 -","",0.7),event(58,"- - - - - 0","",0.8),event(59,"- - - - - 2","",0.8),event(61,"- - - - 4 -","",0.8)]
   };
-  return {builtins:[lemmo,govan,jamopen,jamlead,jammid,jamclose],strings,labels,names,name,notes,sounding,seconds,tickAt,moves,glide,txt};
+  return {builtins:[lemmo,lemmoshimmer,lemmooutro,lemmorock,lemmoneck,lemmoblues,lemmosolo,govan,jamopen,jamlead,jammid,jamclose],strings,labels,names,name,notes,sounding,seconds,tickAt,moves,glide,txt};
 })();
 
 </script>
@@ -2499,14 +2826,19 @@ globalThis.Catalog=(()=>{
   const folder=t=>t.folder||t.artist||"Other loops";
   const video=t=>t.youtubeId||t.video;
   const bpm=t=>Math.round(240*(t.marks.length-1)/t.marks.at(-1));
-  const [lemmo,waves,...jam]=Music.builtins;
+  const lemmo=Music.builtins.find(t=>t.id==="lemmo");
+  const waves=Music.builtins.find(t=>t.id==="govan");
+  const jam=Music.builtins.filter(t=>t.id.startsWith("jam"));
+  const telecaster={
+    lemmo:["Em","middle"],lemmoshimmer:["Em","middle"],lemmooutro:["Em","middle"],
+    lemmorock:["E","bridge"],lemmoneck:["Dm","neck"],lemmoblues:["Dm","neck"],lemmosolo:["Dm","neck"]
+  };
 
   // All sections use the main rhythm's sixteenth grid. Practice views point
   // into the existing tab, never into a guessed segment of a source video.
-  const packs=[{
-    id:lemmo.id,key:"Em",video:lemmo.video,
-    rig:{
-      guitarId:"blackguard",pickupPosition:"bridge",ampId:"edge",cabId:"open12",
+  function teleRig(pickupPosition){
+    return {
+      guitarId:"blackguard",pickupPosition,ampId:"edge",cabId:"open12",
       ampKnobs:{gain:42,bass:64,mid:53,treble:42,master:60},
       pedals:[
         {id:"comp",enabled:true,knobs:{squeeze:26}},
@@ -2515,8 +2847,12 @@ globalThis.Catalog=(()=>{
         {id:"delay",enabled:false,knobs:{mix:22,time:32}},
         {id:"reverb",enabled:true,knobs:{mix:17}}
       ],
-      evidence:"Estimated bridge pickup, amp and effects. The still shows the guitar only."
-    },
+      evidence:(pickupPosition==="middle"?"Lemmo announces the middle position at 2:31.":
+        "Lemmo selects the "+pickupPosition+" pickup in the video.")+" Amp and effects are estimates."
+    };
+  }
+  const packs=[{
+    id:lemmo.id,key:"Em",video:lemmo.video,rig:teleRig("middle"),
     sections:[
       {id:"main",role:"rhythm",label:"Rhythm A",player:lemmo.artist,kind:"approved",
         start:lemmo.start,marks:lemmo.marks,hint:"Main groove · Lock in the open E, then let C ring."},
@@ -2531,6 +2867,24 @@ globalThis.Catalog=(()=>{
     ],
     steps:["main","fill","return","box"]
   }];
+  // The short version of the groove has only the opening two bars.
+  if(lemmo.marks.length>10){
+    packs[0].sections.push({id:"blues",role:"melody",label:"Blues fill",player:"You",kind:"practice",
+      ticks:[152,153,154,155,156,157,158,159],
+      hint:"Loop bar 10. Listen for two beats, then play the fill on beats 3 and 4."});
+  }
+  // Other excerpts keep their own clock. Chord hits use only attacks in
+  // the supplied tab, without assigning the video badge to a practice view.
+  for(const song of Music.builtins){
+    if(song===lemmo||!Object.hasOwn(telecaster,song.id))continue;
+    const [key,pickup]=telecaster[song.id];
+    const ticks=song.events.filter(e=>e.chord).map(e=>e.tick);
+    const sections=[{id:"main",role:"rhythm",label:"Rhythm A",kind:"recording",player:song.artist,
+      start:song.start,marks:song.marks,hint:song.cue}];
+    if(ticks.length)sections.push({id:"chords",role:"rhythm",label:"Chord hits",player:"You",kind:"practice",
+      ticks,hint:"Join on the chord changes and let the recording carry the rest."});
+    packs.push({id:song.id,key:song.key||key,video:song.video,rig:teleRig(pickup),sections,steps:sections.map(s=>s.id)});
+  }
   // A future transcription needs independent evidence for every player and
   // phrase. A practice view can never inherit a verified badge from its base.
   function validate(pack){
@@ -2550,6 +2904,8 @@ globalThis.Catalog=(()=>{
         continue;
       }
       if(part.kind==="approved"&&part===base&&pack.id==="lemmo")continue;
+      if(part.kind==="recording"&&part===base&&song!==lemmo&&Object.hasOwn(telecaster,song.id)&&
+         song.video===lemmo.video&&part.player===song.artist&&!part.events)continue;
       const {start,marks,events,evidence}=part;
       if(part.kind!=="verified"||part.player==="You"||!Number.isFinite(start)||start<0||marks?.[0]!==0||
          (marks.length-1)*16!==beats||marks.some((t,i)=>!Number.isFinite(t)||i&&t<=marks[i-1])||
@@ -2570,7 +2926,188 @@ globalThis.Catalog=(()=>{
   }
   Object.assign(waves,{folder:waves.artist,guitar:"suhr",key:"F#m",previewBars:4});
   for(const t of jam)Object.assign(t,{folder:t.artist,guitar:"strat",key:"C#m",archive:true});
-  return {packs,validate,folder,guitars,video,bpm};
+
+  // These online studies retain their original IDs for saved links and sets.
+  // Keep them separate from the recordings and their default rotation.
+  const T="Tomo Fujita",N="Norman's Rare Guitars",L="Michael Lemmo",D="Dire Straits · Live at Rockpalast";
+  // One character per sixteenth. R is the root in the bass, F the whole chord, C its upper strings and x a muted strum.
+  // 1 to 4 pick the upper strings one at a time. a to l climb the pentatonic scale of the key, two notes to a string.
+  const grooves={
+    pocket:["R..xC..x.xC.x.C.","R..xC.xC..C.xhgf"],
+    scratch:["CxxCxxC.xxCxC.xx","CxxCxxC.xxC.ihgf"],
+    offbeat:["R.C...C.R.C...C.","R.C...C.R.C.fghi"],
+    ballad:["R..1..2..3..4.3.","R..1..2..3..i.h."],
+    rolling:["R.1.2.3.4.3.2.1.","R.1.2.3.4.3.h.g."],
+    train:["R.CxR.C.R.CxR.C.","R.CxR.C.R.f.g.h."],
+    stabs:["C..C..C.....xxC.","C..C..C...k.j.i."],
+    call:["F.......h.i.k.i.","F.......i.h.g.f."],
+    climb:["R...C...d.e.f.g.","R...C...h.i.j.k."],
+    backbeat:["R...F..xR.R.F...","R...F..xR.f.g.f."],
+    skank:["..C...C...C...C.","..C...C...h.g.f."],
+    shuffle:["R..RC..RR..RC..x","R..RC..Re..fg..h"],
+    push:["F..x..F...F.x...","F..x..F...h.i.h."],
+    answer:["R.C.x.k.i.h.....","R.C.x.h.g.f.e..."],
+    picked:["R.3.1.4.2.3.1...","R.3.1.4.2.i.h..."],
+    double:["R.C.C...R.C.kjih","R.C.C...R.C.jihg"],
+    sparse:["R.....C.......C.","R.....C...i.k..."],
+    lead:["h.i.k...l.k.i.h.","F...i.h.g.f.g..."],
+    runs:["f.ghi.h.g.f.e.f.","R...C...e.f.gh.."],
+    chime:["R.4.3.4.2.4.3.4.","R.4.3.4.2.k.i.k."]
+  };
+  const pc=name=>(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[name[0]]+(name[1]==="#"?1:name[1]==="b"?-1:0)+12)%12;
+  // Frets above the root, from the low E string up. The first set has its root on that string and the second on the A string.
+  const low={"":[0,2,2,1,0,0],m:[0,2,2,0,0,0],7:[0,2,0,1,0,0],m7:[0,2,0,0,0,0],maj7:[0,null,1,1,0,null]};
+  const mid={"":[null,0,2,2,2,null],m:[null,0,2,2,1,0],7:[null,0,2,0,2,0],m7:[null,0,2,0,1,0],maj7:[null,0,2,1,2,0],9:[null,0,-1,0,0,null],m7b5:[null,0,1,0,1,null]};
+  // The nearest shape to the scale, without wandering up past the ninth fret for it.
+  function voicing(label,home){
+    const [,root,quality]=label.match(/^([A-G][#b]?)(.*)$/);
+    const options=[];
+    for(const [set,open] of [[low,4],[mid,9]])for(const fret of [(pc(root)-open+12)%12,(pc(root)-open+12)%12+12])
+      if(set[quality]&&fret<=12&&fret+Math.min(...set[quality].filter(n=>n!=null))>=0)options.push([Math.abs(fret-home)+1.5*Math.max(0,fret-9),set[quality].map(n=>n==null?null:n+fret)]);
+    if(!options.length)throw Error("Unknown chord "+label);
+    return options.reduce((a,b)=>b[0]<a[0]?b:a)[1];
+  }
+  function write(key,chords,groove){
+    const minor=key.endsWith("m"),box=(pc(key)-(minor?4:7)+12)%12,steps=[0,3,0,2,0,2,0,2,0,3,0,3],events=[];
+    chords.forEach((label,bar)=>{
+      const shape=voicing(label,Math.max(box,2)),bass=shape.findIndex(n=>n!=null),line=grooves[groove][bar%2],upper=[2,3,4,5].filter(s=>shape[s]!=null&&s!==bass);
+      [...line].forEach((mark,step)=>{
+        if(mark===".")return;
+        const frets=Array(6).fill(null);let hold=1.6;
+        if(mark==="R"){frets[bass]=shape[bass];hold=3;}
+        else if(mark==="F"){shape.forEach((n,s)=>frets[s]=n);hold=5;}
+        else if(mark==="C")for(const s of upper)frets[s]=shape[s];
+        else if(mark==="x"){frets.fill("x",2,5);hold=.4;}
+        else if(mark<="4"){const s=upper[(mark-1)%upper.length];frets[s]=shape[s];hold=4;}
+        else{const n=mark.charCodeAt(0)-97;frets[n>>1]=box+steps[n];hold=2;}
+        events.push({tick:16*bar+step,frets,chord:"",hold,how:""});
+      });
+      // The change is shown on beat 1, even where the first strike comes later.
+      const first=events.find(e=>e.tick>=16*bar);
+      if(first.tick===16*bar)first.chord=label;
+      else events.push({tick:16*bar,frets:Array(6).fill(null),chord:label,hold:1,how:""});
+      events.sort((a,b)=>a.tick-b.tick);
+    });
+    const end=16*chords.length;
+    for(const e of events)e.hold=Math.min(e.hold,end-e.tick);
+    return events;
+  }
+  // [folder, video, who is on it, what it shows, guitar on the rack, sections]
+  // A section is [start in the video, title, key, tempo, a chord per bar, groove, what to work on].
+  const sources=[
+    [N,"GJ0oZv6VuPA",L,"1952 Fender Telecaster","tele",[
+      [150,"Blackguard train beat","E",112,"E E7 A B7","train","Alternate the bass and the upper strings. Keep the pick moving through the muted stroke."],
+      [290,"Three-chord Tele twang","A",104,"A D E7 A","offbeat","Lift the fretting hand after each offbeat so the chord snaps shut."]]],
+    [N,"6lXrvtjsoIw",L,"1970 Fender Stratocaster","strat",[
+      [180,"Seventies Strat scratch","Em",98,"Em7 A7 Em7 A7","scratch","Let the wrist run in sixteenths. Only squeeze the chord on the strokes that ring."],
+      [420,"Neck-pickup rolling chords","G",84,"G Em7 C D","rolling","Hold each shape for the full bar and let the picked strings ring into each other."]]],
+    [N,"209otaKpNdA",L,"1957 Gibson Les Paul Goldtop","lespaul",[
+      [195,"Goldtop slow burn","Am",72,"Am7 Dm7 Am7 E7","call","Play the chord, leave it alone for two beats, then answer it with the scale."],
+      [390,"Goldtop shuffle","G",108,"G7 C7 G7 D7","shuffle","Lean on the beat and keep the bass notes short."]]],
+    [N,"5lLe9_5MbjQ",L,"1954 Gibson Les Paul Goldtop","lespaul",[
+      [240,"Wraparound blues turn","A",92,"A7 D7 A7 E7","push","Catch the second chord early, on the & of 2, and hold beat 3 back."]]],
+    [N,"lsDzQxO9DuQ",L,"1960 Gibson Les Paul Burst","lespaul",[
+      [210,"Burst climb","Bm",88,"Bm7 G D A","climb","Two strums, then climb. Use one finger for each fret in the run."],
+      [400,"Burst lead phrases","Em",80,"Em7 C G D","lead","Aim for the chord on beat 1 of every second bar and keep the tune relaxed."]]],
+    [N,"PKD8mMFg-LM",L,"1975 Gibson Les Paul Custom","lespaul",[
+      [220,"Black Beauty backbeat","E",100,"E A E B7","backbeat","Hit beats 2 and 4 harder than the bass. Mute the strings just before beat 3."]]],
+    [N,"Hbb1411rlHA",L,"1959 Fender Telecaster","tele",[
+      [150,"Blonde Tele pocket","G",96,"G7 G7 C7 D7","pocket","Keep the scratches quieter than the chords. The run at the end of bar 2 leads back to beat 1."],
+      [390,"Bridge pickup stabs","D",106,"D G A7 D","stabs","Three short stabs across the beat, then wait. Count through the rest."]]],
+    [N,"8P7SxA6V-Nk",L,"1968 Fender Telecaster","tele",[
+      [230,"Sixty-eight chime","D",88,"D A Bm G","chime","The top string keeps coming back between the others. Pick it lightly."]]],
+    [N,"9Son2pjIfTw",L,"1962 Gibson ES-335","lespaul",[
+      [110,"Neck pickup walk","Gm",86,"Gm7 C7 Gm7 D7","answer","Bass, chord, then a short reply. Leave the end of the bar empty."],
+      [350,"Bridge pickup bite","C",102,"C7 F7 C7 G7","double","Two chords, a bass note, then four quick notes down the scale."]]],
+    [N,"77_kDcfGU8s","Mark Agnesi","1962 Gibson ES-335TDC","lespaul",[
+      [150,"Cherry 335 ballad","Dm",68,"Dm7 Gm7 C7 Fmaj7","ballad","Dotted picking over held chords. Listen for the top note of each shape."]]],
+    [N,"70-GSl2wnVo",L,"1964 Fender Jaguar, black","strat",[
+      [180,"Short-scale offbeats","F#m",94,"F#m7 Bm7 E A","skank","Nothing on the beat. Tap your foot and play between the taps."]]],
+    [N,"l1wDWTuLrhQ",L,"1966 Fender Jaguar Sunburst","strat",[
+      [145,"Rhythm circuit hush","C",76,"Cmaj7 Am7 Dm7 G7","sparse","Three strokes a bar. Give each one its whole length."]]],
+    [N,"igY6NaxzuLw",L,"1966 Fender Custom Telecaster","tele",[
+      [200,"Bound Tele picking","E",92,"E C#m7 A B","picked","The pattern skips strings, so look where the pick goes before you speed up."]]],
+    [N,"kG9J68mLbyk",L,"1965 Fender Jaguar","strat",[
+      [730,"Birthday Jaguar runs","Bm",90,"Bm7 Em7 A7 D","runs","Play the quick pair with a down and an up stroke. Settle on the chord in bar 2."]]],
+
+    [L,"qd4AEFfIKRw",L,"1984 Fender E Series Stratocaster","strat",[
+      [56,"Bridge pickup scratch","Am",100,"Am7 D7 Am7 D7","scratch","Keep the scratches even, then thin out for the four notes before beat 1."],
+      [185,"Middle pickup roll","D",82,"D Bm7 G A","rolling","Up through the chord and back down. The bass note rings underneath."],
+      [262,"Neck and middle glide","Em",78,"Em7 Am7 D G","ballad","Pick close to the neck and let the dotted rhythm float."]]],
+    [L,"xcRQ9s-4T24",L,"1974 Fender Stratocaster","strat",[
+      [84,"Straturday pocket","C#m",94,"C#m7 F#m7 C#m7 G#m7","pocket","Two muted strokes set up each chord. Keep them lighter than you think."],
+      [180,"Straturday reply","F#m",88,"F#m7 D A E","answer","Four notes of tune in each bar. Let the last one fade before the next bass note."]]],
+    [L,"-oEJgaKJk94",L,"1964 Fender Jazzmaster","strat",[
+      [108,"Jazzmaster chime","A",80,"A E F#m7 D","chime","Hold the shapes down and keep the high string even."],
+      [220,"Jazzmaster lead","Bm",84,"Bm7 G Em7 A","lead","Phrase it like a voice. Breathe in the gap in bar 2."]]],
+    [L,"ghtnX_druiU",L,"A solo at Norman’s","tele",[
+      [66,"Shop floor push","G",90,"G Em7 Am7 D7","push","The second chord comes in ahead of beat 3. Feel the beat go by underneath it."],
+      [120,"Shop floor picking","C",86,"C Am7 F G","picked","Settle the bass first, then add the skipping strings."]]],
+    [L,"GxO3vMctIko",L,"Fender Jag-Stang","strat",[
+      [130,"Jag-Stang clean stabs","Gm",96,"Gm7 Cm7 Gm7 D7","stabs","Let go of the chord as soon as it sounds. Silence makes the groove."],
+      [230,"Jag-Stang overdrive","E",104,"E7 A7 E7 B7","backbeat","Dig in on 2 and 4 and keep the low string short."]]],
+    [L,"yphrlteloCQ",L,"Fender Stratacoustic","suhr",[
+      [70,"Stratacoustic walk","G",74,"G D Em7 C","climb","Strum twice, then walk up. Let the open strings help where they can."]]],
+    [L,"3YsrGsM_beY",L,"Fender Pawn Shop ’51","tele",[
+      [95,"Pawn Shop doubles","A",108,"A7 A7 D7 E7","double","Relax before the quick run. All four notes get their own pick stroke."],
+      [200,"Pawn Shop runs","Dm",92,"Dm7 Gm7 Dm7 A7","runs","Start the line in the middle of the scale. Come back to it after each chord."]]],
+    [L,"C0G7JE8A78E",L,"Custom Shop ’69 Stratocaster","strat",[
+      [120,"Sixty-nine call","E",76,"Emaj7 C#m7 F#m7 B7","call","A full chord, then a small answer high up. Leave the air in between."]]],
+    [L,"DFSQb2Mwop8",L,"Bill Carson Stratocaster","strat",[
+      [125,"Bill Carson offbeats","Bm",102,"Bm7 E7 Bm7 F#7","offbeat","Bass on the beat, chord off it. Bar 2 swaps the last chord for a run."]]],
+
+    [T,"587i4Cv-Zs0",T,"Kyoto, on a Flying V","lespaul",[
+      [74,"Kyoto-style ballad","Am",70,"Am7 Dm7 G7 Cmaj7","ballad","Play it quietly and make the top note of each chord sing."],
+      [200,"Kyoto-style phrases","Em",72,"Em7 Am7 D7 Bm7","lead","Short phrases with space after them. Tap the beat through the gaps."]]],
+    [T,"mXQPtvtb12Q",T,"B funk blues","lespaul",[
+      [30,"B funk scratch","B",96,"B7 E7 B7 F#7","scratch","Keep the hand moving and only press where the chord sounds."],
+      [120,"B funk reply","Bm",98,"Bm7 E7 Bm7 F#7","double","Two chords and a run. Land on the next bass note without rushing."]]],
+    [T,"yvOaGAnNoaE",T,"Just Funky, solo guitar","strat",[
+      [16,"Just Funky-style pocket","E",100,"E9 E9 A9 E9","pocket","Ninth chords with muted strokes in between. The pick never stops."]]],
+    [T,"9X0vShjL2LI",T,"Isn’t She Lovely, chord groove","strat",[
+      [18,"Lovely chord groove","E",116,"C#m7 F#9 B7 E","push","Swing it. The second chord comes in just ahead of beat 3."]]],
+    [T,"_Kms6oO10bs",T,"What’s Going On, phrasing demo","strat",[
+      [70,"R&B phrasing","E",96,"Emaj7 F#m7 Emaj7 B7","call","Hold the chord, then phrase over it with four notes from the scale."]]],
+    [T,"541RTyw2AtQ",T+" & Shingo Sekiguchi","Sunny, two guitars","lespaul",[
+      [180,"Sunny-style comping","Am",110,"Am7 C7 Fmaj7 E7","stabs","Short stabs that follow the changes. Let the other guitar fill the rests."]]],
+
+    [D,"U5l9robGwfc",D,"Sultans of Swing","suhr",[
+      [60,"Sultans-style backbeat","Dm",148,"Dm C Bb A","backbeat","Fingers, not a pick. Snap beats 2 and 4 with the first two fingers."],
+      [250,"Sultans-style fills","Dm",148,"Dm Bb C Dm","runs","Pluck the quick pair with thumb and first finger. Learn it slowly before the full tempo."]]],
+    [D,"Z5CPsssPOcw",D,"Down to the Waterline","suhr",[
+      [70,"Waterline-style pulse","Bm",126,"Bm A G F#m","train","Thumb on the bass, fingers on the chord. Keep the thumb steady."],
+      [170,"Waterline-style answer","Bm",126,"Bm G A Bm","answer","Bass, chord, then three notes of reply with the fingertips."]]],
+    [D,"l7aLPFlJb9s",D,"Six Blade Knife","suhr",[
+      [90,"Knife-edge hush","Am",96,"Am7 Am7 Dm7 Am7","sparse","As quiet as you can. The gaps carry the groove."]]],
+    [D,"5SqqFeewq_8",D,"Once Upon a Time in the West","suhr",[
+      [120,"Western reggae lilt","Am",100,"Am G F G","skank","Stay off the beat and brush up through the strings."]]],
+    [D,"CZSvgVz_0F0",D,"Lady Writer","suhr",[
+      [80,"Lady Writer-style drive","Am",140,"Am F G Am","offbeat","Light bass, bright chord. Keep the wrist loose at this tempo."]]],
+    [D,"E36JaBiYI0g",D,"Single Handed Sailor","suhr",[
+      [140,"Sailor-style roll","Em",120,"Em G D A","rolling","Thumb, then three fingers in turn. Even is better than fast."]]],
+    [D,"meATymj9cJY",D,"Water of Love","suhr",[
+      [100,"Water of Love-style chime","A",116,"A D A E","chime","In standard tuning here. Let the top string ring between the other notes."]]],
+    [D,"XEl7devfqdc",D,"In the Gallery","suhr",[
+      [110,"Gallery-style skip","Am",112,"Am7 G F E7","push","Snap the second chord and mute it straight away."]]],
+    [D,"vz51p5PZuGQ",D,"News","suhr",[
+      [90,"News-style fingerpicking","Em",108,"Em C G D","picked","Keep the thumb on the bass strings and let the fingers cross over it."]]],
+    [D,"zSJTkNhtHVc",D,"Wild West End","suhr",[
+      [100,"West End-style stroll","G",104,"G C G D","climb","Two easy chords and a walk upwards. Let each note connect to the next."]]],
+    [D,"_0kctKWoAjw",D,"Where Do You Think You’re Going?","suhr",[
+      [90,"Slow-build ballad","Am",92,"Am G F E","ballad","Start soft. Add a little more finger each time round."]]],
+    [D,"bWCUH5ehvFE",D,"Lions, from the full concert","suhr",[
+      [3000,"Lions-style call","Em",118,"Em D C D","call","Let the chord hang, then answer from the top of the scale."]]],
+    [D,"bWCUH5ehvFE",D,"Eastbound Train, from the full concert","suhr",[
+      [4450,"Eastbound-style shuffle","E",150,"E E7 A B7","shuffle","Keep the thumb driving. The run in bar 2 turns it back round."]]]
+  ];
+  const studies=sources.flatMap(([folder,youtubeId,artist,source,guitar,sections])=>sections.map(([start,title,key,tempo,names,groove,cue])=>{
+    const chords=names.split(" "),marks=[0,...chords.map((_,i)=>+((i+1)*240/tempo).toFixed(3))];
+    const player=artist===D?"Dire Straits":artist;
+    return {id:"yt-"+youtubeId+"-"+start,folder,title,cue,artist:player,source:source+(folder===D?" · Rockpalast 1979":folder===T?"":" · "+N),youtubeId,start,startSec:start,
+      endSec:+(start+marks.at(-1)).toFixed(3),marks,events:write(key,chords,groove),handTab:true,study:true,key,bpm:tempo,guitar,
+      note:"The audio is the original video. The tab is a practice study to play in this style, not a transcription. Its key, chords, tempo and place in the video have not been checked by ear, so the two can differ. Turn on Hank rig audio to hear the study."};
+  }));
+  return {packs,validate,folder,guitars,video,bpm,tracks:[...Music.builtins,...studies]};
 })();
 
 </script>
@@ -2585,7 +3122,7 @@ function loopFolders(shared,adding=false){
   }
   const row=t=>{
     const i=tracks.indexOf(t),n=t.previewBars||t.marks.length-1,title=escapeText(t.title);
-    const meta=[n+(n===1?" bar":" bars"),t.key,Catalog.bpm(t)+" BPM",t.pack?Catalog.guitars[t.guitar]:t.previewBars?"Opening four bars":""].filter(Boolean);
+    const meta=[n+(n===1?" bar":" bars"),t.study?"Study in "+t.key:t.key,Catalog.bpm(t)+" BPM",t.study?t.source.split(" · ")[0]:t.pack?Catalog.guitars[t.guitar]:t.previewBars?"Opening four bars":""].filter(Boolean);
     const saved=adding&&currentList().songs.some(s=>s.riff===t.id);
     const action=adding?'<button class="clear" data-add-loop="'+i+'" aria-label="'+(saved?'Added ':'Add to setlist, ')+title+'"'+(saved?' disabled':'')+'>'+icon(saved?"check":"plus")+'</button>':
       shared?"":'<button class="clear" aria-label="Remove '+title+'" data-remove="'+i+'">'+icon("trash")+'</button>';
@@ -2596,7 +3133,7 @@ function loopFolders(shared,adding=false){
   const pack=([name,loops])=>{
     // Loops from one video stay together, in the order they come in it.
     const sorted=[...Map.groupBy(loops,t=>Catalog.video(t)||t.id).values()].flatMap(set=>set.sort((a,b)=>a.start-b.start));
-    return '<details class="pack"'+(shared?' open':'')+'><summary>'+icon("folder")+'<strong>'+escapeText(name)+'</strong><span>'+loops.length+'</span>'+icon("down")+'</summary>'+
+    return '<details class="pack"'+(shared&&loops.some(t=>!t.study)?' open':'')+'><summary>'+icon("folder")+'<strong>'+escapeText(name)+'</strong><span>'+loops.length+'</span>'+icon("down")+'</summary>'+
       (loops.length?sorted.map(row).join(""):'<p>No loops in this folder yet.</p>')+'</details>';
   };
   if(!group.length)return "";
@@ -4438,7 +4975,7 @@ globalThis.Sound=(()=>{
       before=read;ring[i&mask]=wave;out[i]=wave;
     }
     // A humbucker is two coils side by side. The pickups on together share the load.
-    const coils=deep||pickup==="model"?v.at:pickup==="neck"?[.245]:pickup==="both"?[.067,.245]:[v.at[0]];
+    const coils=deep||pickup==="model"?v.at:pickup==="neck"?[.245]:(pickup==="middle"||pickup==="both")?[.067,.245]:[v.at[0]];
     const spots=coils.flatMap(x=>v.hum?[x-v.hum/2,x+v.hum/2]:[x]).map(x=>x*rate/hertz(open)),heard=new Float32Array(n);
     for(const spot of spots){
       const whole=Math.floor(spot),f=spot-whole;
@@ -4585,7 +5122,7 @@ globalThis.Rig=(()=>{
   function validate(rig){
     const level=v=>Number.isFinite(v)&&v>=0&&v<=100;
     if(!Object.hasOwn(Sound.voices,rig.guitarId)||!Object.hasOwn(channels,rig.ampId)||
-       !Object.hasOwn(cabinets,rig.cabId)||!["model","bridge","both","neck"].includes(rig.pickupPosition)||
+       !Object.hasOwn(cabinets,rig.cabId)||!["model","bridge","middle","both","neck"].includes(rig.pickupPosition)||
        !Object.keys(basic().ampKnobs).every(k=>level(rig.ampKnobs[k]))||
        rig.pedals.length!==Object.keys(pedals).length)throw Error("Invalid pack rig");
     for(const [id,slot] of Object.entries(pedals)){
@@ -4872,10 +5409,11 @@ const Pack=(()=>{
     const position=[frets.includes(0)?"Open":"",span].filter(Boolean).join(" + ")||"Rest in these bars";
     const edited=JSON.stringify(track.events)!==JSON.stringify(Music.builtins.find(t=>t.id===track.id).events);
     const label=part.kind==="practice"?"Practice · Rhythm A excerpt":edited?"Your edit":!Tuning.neutral()?"Retuned":
-      part.kind==="verified"?"Video-verified":"Approved tab";
+      part.kind==="verified"?"Video-verified":part.kind==="recording"?"Practice tab":"Approved tab";
     $("packPosition").textContent=position+" · "+label;
     $("arrangement").textContent=part.label+" · "+label;
     $("sectionHint").textContent=part.hint;
+    $("nextPart").hidden=pack.steps.length<2;
     $("nextPart").textContent=next()===pack.sections[0]?"Back to Rhythm A":"Next layer · "+next().label+" →";
     $("stack").hidden=main()||source!=="tab";
     setPressed("stack",armed.has(part.id));
@@ -5314,10 +5852,16 @@ function clock(seconds) {
 const unpack=name=>Uint8Array.from(atob(media[name]),c=>c.charCodeAt(0));
 const pressed=id=>$(id).getAttribute("aria-pressed")==="true";
 const setPressed=(id,v)=>$(id).setAttribute("aria-pressed",String(v));
-const tracks=structuredClone(Music.builtins);
+const tracks=structuredClone(Catalog.tracks);
 const sharedRiffs=new Set(tracks);
 const collection=shared=>tracks.filter(t=>sharedRiffs.has(t)===shared&&(!shared||!t.archive));
-const rotation=t=>setGroup(t)||(sharedRiffs.has(t)&&t.archive?tracks.filter(a=>sharedRiffs.has(a)&&a.archive):collection(sharedRiffs.has(t)));
+function rotation(t){
+  const set=setGroup(t);
+  if(set)return set;
+  if(!sharedRiffs.has(t))return collection(false);
+  if(t.archive)return tracks.filter(a=>sharedRiffs.has(a)&&a.archive);
+  return collection(true).filter(a=>!!a.study===!!t.study);
+}
 let track,pcm,first=0,last=2,position=0,source="recording",audio=null,active=null;
 let parts;
 const isPedal=()=>Object.hasOwn(Pedal.names,source);
@@ -5468,7 +6012,9 @@ function redraw(){
     $("external").href="https://www.youtube.com/watch?v="+Catalog.video(track)+"&t="+Math.floor(track.start+track.marks[first])+"s";
     $("external").innerHTML="YouTube "+icon("out");
   }
-  $("cue").textContent=first===0&&last===bars()?track.cue:track.id==="govan"&&first===0&&last===4?
+  $("cue").textContent=track.id==="lemmo"&&first===0&&last===2?
+    "Punch in on the open low E. Let the C land on the & of 4, just before bar 2. Slide up to the last D shape, then tap out as the low E comes back.":
+    first===0&&last===bars()?track.cue:track.id==="govan"&&first===0&&last===4?
     "Start with the short F# bass hit. After the A bass and pickup in bar 4, tap on beat one as you return to F#.":
     "Press record on beat one of bar "+(first+1)+". Close the loop on the next downbeat after bar "+last+".";
   $("timecue").textContent="IN  "+outTime(first)+"    /    OUT  "+outTime(last)+"     ·     "+length().toFixed(2)+" s at 1×";
@@ -5832,7 +6378,7 @@ async function init(){
   try{
     for(const t of tracks){
       const edits=JSON.parse(localStorage.getItem("Riffroom.2."+t.id));
-      if(Array.isArray(edits))t.events=edits;
+      if(Array.isArray(edits)&&!t.rev)t.events=edits;
       else if(Array.isArray(edits?.events)&&(!t.rev||edits.rev===t.rev)){t.events=edits.events;t.partEdits=edits.partEdits;}
     }
     tracks.push(...await storeClips("getAll"));
@@ -5911,7 +6457,7 @@ function receiveLoop(hash){
 function chooseRange(){
   stop();
   const opts=sel=>track.marks.slice(1).map((_,i)=>'<option '+(i+1===sel?"selected":"")+'>'+(i+1)+'</option>').join("");
-  modal("Loop a section",'<p>Pick the first and last bars to repeat. You can practise a single bar.</p><div class="row spaced"><label>First bar<select id="from">'+opts(first+1)+'</select></label><label>Last bar<select id="to">'+opts(last)+'</select></label></div><div class="row spaced"><button class="border" id="full">All '+bars()+' bars</button>'+(bars()>4?'<button class="border" id="short">First 4 bars</button>':'')+'<button class="dark push" id="apply">Set loop</button></div>');
+  modal("Loop a section",'<p>Pick the first and last bars to repeat. You can practise a single bar.</p><div class="row spaced"><label>First bar<select id="from">'+opts(first+1)+'</select></label><label>Last bar<select id="to">'+opts(last)+'</select></label></div><div class="row spaced"><button class="border" id="full">All '+bars()+' bars</button>'+(track.id==="lemmo"?'<button class="border" id="short2">First 2 bars</button>':'')+(bars()>4?'<button class="border" id="short">First 4 bars</button>':'')+'<button class="dark push" id="apply">Set loop</button></div>');
   $("body").insertAdjacentHTML("beforeend",'<button id="join" class="border full">'+icon("loop")+' Drill a join in the current loop</button>');
   $("join").onclick=Joins.open;
   const use=(x,y)=>{
@@ -5920,13 +6466,14 @@ function chooseRange(){
   $("from").onchange=()=>{if(+$("from").value>+$("to").value)$("to").value=$("from").value;};
   $("to").onchange=()=>{if(+$("to").value<+$("from").value)$("from").value=$("to").value;};
   $("full").onclick=()=>use(0,bars());if($("short"))$("short").onclick=()=>use(0,4);
+  if($("short2"))$("short2").onclick=()=>use(0,2);
   $("apply").onclick=()=>use(+$("from").value-1,+$("to").value);
 }
 function restore(){
   modal(isPedal()?"Reset "+Pedal.names[currentPart()].toLowerCase()+" part?":"Restore original tab?",'<p>This resets the displayed tab. Your recording and other parts stay in the library.</p><div class="row spaced"><button class="border" id="keep">Keep edits</button><button class="dark push" id="yes">Restore</button></div>');
   $("keep").onclick=closeDialog;
   $("yes").onclick=()=>{
-    const original=isPedal()?undefined:structuredClone(track.original||track.sharedParts?.rhythm||Music.builtins.find(t=>t.id===track.id).events);
+    const original=isPedal()?undefined:structuredClone(track.original||track.sharedParts?.rhythm||Catalog.tracks.find(t=>t.id===track.id).events);
     closeDialog();
     EditHistory.record(original,"restore");
   };

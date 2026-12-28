@@ -4,15 +4,15 @@
 
 Practise guitar with looping playback, chord names, editable tablature and optional microphone feedback. Record the rhythm first. To add bass, play the indicated guitar frets with your pedal set one octave down. Switch the effect off to play a lead. Select **Mute my part** to rehearse over the other instruments.
 
-Open **Library** or **Setlist → Browse loop folders**. Search by player, title, key or guitar. Use **+** to add loops to your set.
+Open **Library** or **Setlist → Browse loop folders**. Search by player, title, key or guitar. Use **+** to add loops to your set. The folders include 59 online studies from 41 videos. Choose a **Study** to browse those separately with Previous and Next. Their tabs are style exercises with estimated chords and timing.
 
 **Play** starts a saved recording or opens the YouTube player for an online section. **Watch** opens video for a saved clip. Loading video contacts YouTube. The tab follows the video at 0.5×, 0.75× or 1×. Repeats may pause briefly while YouTube seeks. Close the video to return to a saved clip or stop an online section. The **Hank rig** starts off. Turn it on to hear the written part, including when video is unavailable. YouTube keeps its original pitch and stays out of WAV exports.
 
 **Build from chords** takes up to eight bars. Try **Change key** for easier fingerings. **Export → Copy playable link** shares the pedal arrangement as notes and timing. Anyone with the link can hear it. Original media, filenames and microphone takes stay out of that link.
 
-**Telecaster Groove** opens with **Lemmo Blonde**. Press **Play** to loop Rhythm A, then choose **Next layer** or any part in **Stack & jam**. Chord hits, High fill, Turnaround and Solo box are practice views of those same two bars. Solo box adds a scale for improvising.
+Open **Library → Michael Lemmo → Telecaster groove** to play through **Lemmo Blonde**. Press **Play** to loop Rhythm A, then choose **Next layer** or any part in **Stack & jam**. Choose **All bars → First 2 bars** for the original 4.94-second loop. Chord hits, High fill, Turnaround and Solo box follow that opening phrase. Solo box adds a scale for improvising.
 
-**Hank rig audio** plays the tab through adjustable pedals, amp and cabinet. Open **Amp & pedals** to bypass a stomp, change channels or strip the rig clean. **Reset to Video Rig** restores an estimated bridge pickup, tweed amp, compressor and spring reverb. **Switch guitar** also offers Fiesta Red, Three-Tone Burst, Honey Burst ’58, Tiger Burst and Amber Quilt. On slower browsers, **Try 3D** appears when WebGL 2 is available.
+**Hank rig audio** plays the tab through adjustable pedals, amp and cabinet. Open **Amp & pedals** to bypass a stomp, change channels or strip the rig clean. On Telecaster Groove, **Reset to Video Rig** restores the middle position Lemmo announces at 2:31. The tweed amp, compressor and spring reverb are estimates. **Switch guitar** also offers Fiesta Red, Three-Tone Burst, Honey Burst ’58, Tiger Burst and Amber Quilt. On slower browsers, **Try 3D** appears when WebGL 2 is available.
 
 Open **Practice tools** to tap a rhythm, trade turns with Hank, follow the fret map or train by ear. Drill the change between two bars, save a practice spot or mix the pedal parts for a WAV. Edit the tab with undo and redo, compare recorded takes or turn on the practice log to track a goal. Choose **Setlist** to start with your own songs.
 
