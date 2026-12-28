@@ -6,7 +6,11 @@ Practise guitar with looping playback, chord names, editable tablature and optio
 
 **Build from chords** takes up to eight bars. Try **Change key** for easier fingerings. **Export → Copy playable link** shares the pedal arrangement as notes and timing. Anyone with the link can hear it. Original media, filenames and microphone takes stay out of that link.
 
-The guitar on the first screen is live. Drag it to turn it over. Its knobs set volume, tone and speed, its switch chooses the sound and its arm bends the loop. The neck shows the notes, and the tuners help you tune. Its wireless pedal starts and stops the loop and has a dial each for tuning and pitch.
+Choose **Switch guitar** to play the Fiesta Red Strat, Bound Tele, ’58 Les Paul, PRS Custom 24 or Suhr Knopfler. Your choice stays on this device. On slower browsers, **Try 3D** appears when WebGL 2 is available.
+
+Open **Practice tools** to tap a rhythm, trade turns with Hank, follow the fret map or train by ear. Drill the change between two bars, save a practice spot or mix the pedal parts for a WAV. Edit the tab with undo and redo, compare recorded takes or turn on the practice log to track a goal. Choose **Setlist** to start with your own songs.
+
+The 3D guitar responds as you play. Drag it to turn it over. Its knobs set the volume and the tone, and on some guitars the speed and the pitch. Its switch chooses the sound, and an arm, where it has one, bends the loop. The neck shows the notes, and the tuners help you tune. Its wireless pedal starts and stops the loop and has a dial each for tuning and pitch.
 
 ## How a song becomes a loop
 

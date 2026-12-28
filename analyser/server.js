@@ -1,18 +1,20 @@
+import { env } from "node:process";
 import { createServer } from "node:http";
 import { isIP } from "node:net";
 import { readFileSync } from "node:fs";
 import { createService } from "./service.js";
 
-const port = Number(process.env.PORT || 8787);
-const hosted = process.env.RENDER === "true";
-const cloudOrigin = hosted ? process.env.RENDER_EXTERNAL_URL || "" : "";
+const port = Number(env.PORT || 8787);
+const hosted = env.RENDER === "true";
+const cloudOrigin = hosted ? env.RENDER_EXTERNAL_URL || "" : "";
 const publicRender = /^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(cloudOrigin);
 const analyse = createService({cloudOrigin});
-// Render serves just the interface. The large static audio/model bundle is
-// fetched directly from GitHub Pages and verified by the browser.
+// Render serves just the interface. The large static audio/model bundle and the
+// guitars on the rack are fetched directly from GitHub Pages and verified by the browser.
 const home = hosted ? readFileSync(new URL("../index.html",import.meta.url),"utf8")
   .replace('const songEndpoint="";','const songEndpoint="/v1/loops";')
-  .replace('<script src="media-','<script src="https://cruisnn.github.io/Hank/media-') : null;
+  .replace('<script src="media-','<script src="https://cruisnn.github.io/Hank/media-')
+  .replaceAll('data-src="guitar-','data-src="https://cruisnn.github.io/Hank/guitar-') : null;
 const server = createServer({ maxHeaderSize: 8192, requestTimeout: 12000, headersTimeout: 8000 }, async (req,res)=>{
   if(home && (req.method==="GET"||req.method==="HEAD") && (req.url==="/"||req.url==="/index.html")){
     res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=600","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"});
