@@ -4,6 +4,10 @@
 
 Practise guitar with looping playback, chord names, editable tablature and optional microphone feedback. Record the rhythm first. To add bass, play the indicated guitar frets with your pedal set one octave down. Switch the effect off to play a lead. Select **Mute my part** to rehearse over the other instruments.
 
+Open **Library** or **Setlist → Browse loop folders**. Search by player, title, key or guitar. Use **+** to add loops to your set.
+
+**Play** starts a saved recording or opens the YouTube player for an online section. **Watch** opens video for a saved clip. Loading video contacts YouTube. The tab follows the video at 0.5×, 0.75× or 1×. Repeats may pause briefly while YouTube seeks. Close the video to return to a saved clip or stop an online section. The **Tab synth guide** starts off. Turn it on to hear the written part, including when video is unavailable. YouTube keeps its original pitch and stays out of WAV exports.
+
 **Build from chords** takes up to eight bars. Try **Change key** for easier fingerings. **Export → Copy playable link** shares the pedal arrangement as notes and timing. Anyone with the link can hear it. Original media, filenames and microphone takes stay out of that link.
 
 Choose **Switch guitar** to play the Fiesta Red Strat, Bound Tele, ’58 Les Paul, PRS Custom 24 or Suhr Knopfler. Your choice stays on this device. On slower browsers, **Try 3D** appears when WebGL 2 is available.
@@ -18,7 +22,7 @@ The browser analyses local files with Basic Pitch. It can also open a direct med
 
 For other public YouTube videos the optional cloud service submits the video ID to [Magic Chords](https://magic-chords.dev/api) and requests a display title from YouTube. It discards the playlist and tracking parameters. Only timings, chords, supported detected notes and the title come back to the player. Results are kept in memory for up to an hour. The music service has its own [privacy policy](https://magic-chords.dev/privacy). Use public music you have permission to analyse for personal, non-commercial practice.
 
-The guitar audio is synthesized. Where there is no detected bass, Hank plays the chord roots. A song may have no reliable lead. Listen across the join and adjust your section before saving. You can also import a Magic Chords JSON export with song duration and timed chord segments.
+The tab guide and pedal parts use a modelled electric guitar and amp. **Switch guitar** changes the sound. Where there is no detected bass, Hank plays the chord roots. A song may have no reliable lead. Listen across the join and adjust your section before saving. You can also import a Magic Chords JSON export with song duration and timed chord segments.
 
 ## Optional cloud service
 
@@ -28,4 +32,4 @@ Use a workspace with no payment method to avoid overage bills. [Render’s free 
 
 ## Credits
 
-The two study excerpts are credited to Michael Lemmo and Guthrie Govan in the player. [Travel Light by Jason Shaw, Audionautix](https://www.youtube.com/watch?v=XvNJb6zUa9Q) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hank uses a simplified guitar arrangement with estimated timing. Third-party software and font licences are available in the player.
+Six saved clips cover Michael Lemmo’s Telecaster groove, Guthrie Govan’s Waves and four passages from [Tomo Fujita and Michael Lemmo playing two 1958 Strats at Norman’s Rare Guitars](https://www.youtube.com/watch?v=7w9jMTQOlBc). Another 59 online sections play 41 public YouTube videos from Norman’s Rare Guitars, TomoFujitaMusic and uploads of Dire Straits at Rockpalast in 1979. The video plays in YouTube’s own player and belongs to its owners. The tabs with those sections are practice studies written for Hank, not transcriptions, and their keys, chords, tempos and section times have not been checked by ear. The other tabs, chord labels and fingerings are estimates. [Travel Light by Jason Shaw, Audionautix](https://www.youtube.com/watch?v=XvNJb6zUa9Q) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hank uses a simplified guitar arrangement with estimated timing. Third-party software and font licences are available in the player.
