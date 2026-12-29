@@ -12,7 +12,7 @@ Open **Library** or **Setlist → Browse loop folders**. Search by player, title
 
 Open the gold [Helping Hank](https://cruisnn.github.io/Hank/#helping) button above the guitar. **Play along** opens a full-screen neck with six strings. Play the falling fret numbers at the gold line. Look below it for the next fingering. Zero means open and × means mute. Choose **Tap strings** to play on screen or with A S D J K L.
 
-Open [Fujita & Lemmo · Trade leads](https://cruisnn.github.io/Hank/#duet). Play the two-bar groove, listen to the later high answer or climb, then play it over your loop. **Try 4 bars** adds the longer reply. **Next lead** keeps the same loop running. These are practice arrangements. The recording includes both guitars.
+Open [Fujita & Lemmo · Trade leads](https://cruisnn.github.io/Hank/#duet). Four clicks lead into Tomo’s first strum. The same four bars run under Michael’s melody, his uninterrupted solo from 1:13, and Tomo’s turn around 3:12. Use **Rhythm** to learn the muted strokes, **Both** to hear the entrance and **My turn** to mute the lead while keeping the fingering in view. The time slider jumps in four-bar steps while the rhythm keeps playing. **Repeat** holds the current four bars. The lead is filtered from a shared recording. Some rhythm comes through, and the fingerings are estimates.
 
 For **Telecaster groove**, choose **Loop & solo**. Keep all the embellishments in the opening rhythm. Add the bridge or turnaround for leads that need those changes. Count four beats. With **My loop pedal**, record on one and close on the returning one. Hank drops its backing after one pass. Use **Got it** or wear headphones and let the mic check your timing and pitch.
 
