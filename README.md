@@ -10,9 +10,11 @@ Open **Library** or **Setlist → Browse loop folders**. Search by player, title
 
 **Build from chords** takes up to eight bars. Try **Change key** for easier fingerings. **Export → Copy playable link** shares the pedal arrangement as notes and timing. Anyone with the link can hear it. Original media, filenames and microphone takes stay out of that link.
 
-Open **Practice tools → Helping Hank** on any guitar. Play when the fret numbers reach the gold line. Pause to scroll the tab, tap a beat and resume. Choose **Full tab** to read the whole chart.
+Open the gold [Helping Hank](https://cruisnn.github.io/Hank/#helping) button above the guitar. **Play along** opens a full-screen neck with six strings. Play the falling fret numbers at the gold line. Look below it for the next fingering. Zero means open and × means mute. Choose **Tap strings** to play on screen or with A S D J K L.
 
-[Try Loop & solo](https://cruisnn.github.io/Hank/#helping) in **Library → Michael Lemmo → Telecaster groove**. After four clicks, play the rhythm. With **My loop pedal**, record on beat one and close on the returning one. Hank drops its backing after one pass. Confirm with **Got it** or use headphones and the optional mic check to advance. Hear the fill, play it yourself, then use the chord and fret hints to improvise. These are practice arrangements of the existing tab. For the original 4.94-second recording, open **Main groove → All bars → First 2 bars**.
+Choose **Loop & solo** for Michael Lemmo’s Telecaster groove. After four clicks, play the rhythm. With **My loop pedal**, record on beat one and close on the returning one. Hank drops its backing after one pass. Confirm with **Got it** or use headphones and the optional mic check to advance. Hear the fill, play it yourself, then use the chord and fret hints to improvise. These are practice arrangements of the existing tab. For the original 4.94-second recording, open **Main groove → All bars → First 2 bars**.
+
+Choose **Full tab** to read the whole chart. **Follow bars** scrolls the music within the tab panel. Pause to scroll by hand, tap a beat and resume.
 
 Choose **Full recording** when importing a file to estimate a complete tab. Check the total bar count. The four-bar practice sections assume steady 4/4 from the start of the recording.
 
