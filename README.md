@@ -10,7 +10,11 @@ Open **Library** or **Setlist → Browse loop folders**. Search by player, title
 
 **Build from chords** takes up to eight bars. Try **Change key** for easier fingerings. **Export → Copy playable link** shares the pedal arrangement as notes and timing. Anyone with the link can hear it. Original media, filenames and microphone takes stay out of that link.
 
-Open **Library → Michael Lemmo → Telecaster groove** to play through **Lemmo Blonde**. Press **Play** to loop Rhythm A, then choose **Next layer** or any part in **Stack & jam**. Choose **All bars → First 2 bars** for the original 4.94-second loop. Chord hits, High fill, Turnaround and Solo box follow that opening phrase. Solo box adds a scale for improvising.
+Open **Practice tools → Helping Hank** on any guitar. Play when the fret numbers reach the gold line. Pause to scroll the tab, tap a beat and resume. Choose **Full tab** to read the whole chart.
+
+[Try Loop & solo](https://cruisnn.github.io/Hank/#helping) in **Library → Michael Lemmo → Telecaster groove**. After four clicks, play the rhythm. With **My loop pedal**, record on beat one and close on the returning one. Hank drops its backing after one pass. Confirm with **Got it** or use headphones and the optional mic check to advance. Hear the fill, play it yourself, then use the chord and fret hints to improvise. These are practice arrangements of the existing tab. For the original 4.94-second recording, open **Main groove → All bars → First 2 bars**.
+
+Choose **Full recording** when importing a file to estimate a complete tab. Check the total bar count. The four-bar practice sections assume steady 4/4 from the start of the recording.
 
 **Hank rig audio** plays the tab through adjustable pedals, amp and cabinet. Open **Amp & pedals** to bypass a stomp, change channels or strip the rig clean. On Telecaster Groove, **Reset to Video Rig** restores the middle position Lemmo announces at 2:31. The tweed amp, compressor and spring reverb are estimates. **Switch guitar** also offers Fiesta Red, Three-Tone Burst, Honey Burst ’58, Tiger Burst and Amber Quilt. On slower browsers, **Try 3D** appears when WebGL 2 is available.
 
