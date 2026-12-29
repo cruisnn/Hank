@@ -6,9 +6,11 @@ Practise guitar with looping playback, chord names, editable tablature and optio
 
 Open **Library** or **Setlist → Browse loop folders**. Search by player, title, key or guitar. Use **+** to add loops to your set. The folders include 59 online studies from 41 videos. Choose a **Study** to browse those separately with Previous and Next. Their tabs are style exercises with estimated chords and timing.
 
-**Play** starts a saved recording or opens the YouTube player for an online section. **Watch** opens video for a saved clip. Loading video contacts YouTube. The tab follows the video at 0.5×, 0.75× or 1×. Repeats may pause briefly while YouTube seeks. Close the video to return to a saved clip or stop an online section. The **Hank rig** starts off. Turn it on to hear the written part, including when video is unavailable. YouTube keeps its original pitch and stays out of WAV exports.
+**Play** starts a saved recording or opens the YouTube player for an online section. **Watch** opens video for a saved clip. Loading video contacts YouTube. The tab follows the video at 0.5×, 0.75× or 1×. Repeats may pause briefly while YouTube seeks. Close the video to return to a saved clip or stop an online section. Choose **Simplified** to hear the written part, including when video is unavailable. YouTube keeps its original pitch and stays out of WAV exports.
 
 **Build from chords** takes up to eight bars. Try **Change key** for easier fingerings. **Export → Copy playable link** shares the pedal arrangement as notes and timing. Anyone with the link can hear it. Original media, filenames and microphone takes stay out of that link.
+
+Choose a section directly above **Tablature**. In [the Fujita and Lemmo jam](https://cruisnn.github.io/Hank/#jam), choose **Rhythm** for the four-bar backing, **Melody 1** for the opening, or either solo. **All sections** plays the arrangement straight through. The same section opens on the falling fretboard in Helping Hank when you select a solo. **Recording** is the default. Choose **Simplified** to hear a generated guitar and try different tones.
 
 Open the gold [Helping Hank](https://cruisnn.github.io/Hank/#helping) button above the guitar. **Play along** opens a full-screen neck with six strings. Play the falling fret numbers at the gold line. Look below it for the next fingering. Zero means open and × means mute. Choose **Tap strings** to play on screen or with A S D J K L.
 
@@ -18,11 +20,11 @@ For **Telecaster groove**, choose **Loop & solo**. Keep all the embellishments i
 
 **Technique** shows a held barre, hammer-on, pull-off and a slow bend and release. Drag the slider to study the movement. The synth guide is optional in Settings.
 
-Choose **Full tab** to read the whole chart. **Follow bars** scrolls the music within the tab panel. Pause to scroll by hand, tap a beat and resume.
+Choose **Full tab** to read the whole chart. **Tab tools → Auto-scroll tab** scrolls the music within the tab panel. Pause to scroll by hand, tap a beat and resume.
 
 Choose **Full recording** when importing a file to estimate a complete tab. Check the total bar count. The four-bar practice sections assume steady 4/4 from the start of the recording.
 
-**Hank rig audio** plays the tab through adjustable pedals, amp and cabinet. Open **Amp & pedals** to bypass a stomp, change channels or strip the rig clean. On Telecaster Groove, **Reset to Video Rig** restores the middle position Lemmo announces at 2:31. The tweed amp, compressor and spring reverb are estimates. **Switch guitar** also offers Fiesta Red, Three-Tone Burst, Honey Burst ’58, Tiger Burst and Amber Quilt. On slower browsers, **Try 3D** appears when WebGL 2 is available.
+**Simplified** plays the tab through adjustable pedals, amp and cabinet. Open **Amp & pedals** to bypass a stomp, change channels or strip the rig clean. On Telecaster Groove, **Reset tone** restores the middle position Lemmo announces at 2:31. The tweed amp, compressor and spring reverb are estimates. **Switch guitar** also offers Fiesta Red, Three-Tone Burst, Honey Burst ’58, Tiger Burst and Amber Quilt. On slower browsers, **Try 3D** appears when WebGL 2 is available.
 
 Open **Practice tools** to tap a rhythm, trade turns with Hank, follow the fret map or train by ear. Drill the change between two bars, save a practice spot or mix the pedal parts for a WAV. Edit the tab with undo and redo, compare recorded takes or turn on the practice log to track a goal. Choose **Setlist** to start with your own songs.
 
